@@ -27,12 +27,6 @@ export function Privacy({ onBack }: PrivacyProps) {
           server. Peer benchmark numbers shown in the report are fixed reference
           values built into the app, not scores calculated from your responses.
         </p>
-        <p className="privacy-note">
-          The site may still be hosted on infrastructure that records ordinary
-          website traffic (for example page visits). That is separate from your
-          assessment answers. Ask the site operator if you need confirmation of
-          their hosting analytics settings.
-        </p>
       </div>
       <div className="hero-actions">
         <button type="button" className="primary-btn" onClick={onBack}>

@@ -1,11 +1,12 @@
 import { useEffect, useId, useMemo, useState } from "react";
-import type { Answers, Question, SacafData, Score, Tier } from "../types";
+import type { Answers, NumericScore, Question, SacafData, Score, Tier } from "../types";
 import {
   SCORE_OPTIONS,
   TIERS,
   answeredCount,
+  formatAnswerScore,
+  isAnswered,
   isComplete,
-  scoredValues,
 } from "../lib/scoring";
 
 interface AssessmentProps {
@@ -62,7 +63,7 @@ export function Assessment({
   const tierProgress = useMemo(() => {
     return TIERS.map((tier) => {
       const items = questions.filter((q) => q.tier === tier);
-      const answered = scoredValues(items, answers).length;
+      const answered = answeredCount(items, answers);
       return {
         tier,
         total: items.length,
@@ -170,6 +171,8 @@ export function Assessment({
           </div>
           <h2 className="question-text">{question.question}</h2>
 
+          {hasWhatCounts(question) && <WhatCounts question={question} />}
+
           <div className="score-grid" role="group" aria-label="Score from 0 to 3">
             {SCORE_OPTIONS.map((score) => (
               <button
@@ -191,6 +194,24 @@ export function Assessment({
             ))}
           </div>
 
+          {question.allowsNa && (
+            <div className="na-row">
+              <button
+                type="button"
+                className="na-option"
+                aria-pressed={answer.score === "na"}
+                onClick={() => onScore(question.id, "na")}
+              >
+                Not applicable
+              </button>
+              <p className="na-help">
+                Use only when neither your organization nor a provider trains or
+                fine-tunes a model specifically for you. If the control applies but
+                you do not know the implementation status, score 0.
+              </p>
+            </div>
+          )}
+
           <div className="notes-field">
             <button
               type="button"
@@ -204,7 +225,7 @@ export function Assessment({
               <textarea
                 id={`notes-${question.id}`}
                 value={answer.notes}
-                placeholder="Briefly describe the control. Use role titles and leave out names, credentials, and confidential evidence."
+                placeholder="Optional. Briefly describe the control. Use role titles and leave out names, credentials, and confidential evidence."
                 onChange={(e) => onNotes(question.id, e.target.value)}
               />
             )}
@@ -328,8 +349,8 @@ function QuestionNav({
         const showTier = group.tier !== lastTier;
         lastTier = group.tier;
         const open = openCategories.includes(group.category);
-        const answeredInGroup = group.items.filter(
-          (q) => answers[q.id]?.score !== null && answers[q.id]?.score !== undefined,
+        const answeredInGroup = group.items.filter((q) =>
+          isAnswered(answers[q.id]?.score),
         ).length;
         const panelId = `cat-${slugify(group.category)}`;
 
@@ -357,9 +378,8 @@ function QuestionNav({
               <div id={panelId} className="category-panel">
                 {group.items.map((q) => {
                   const i = questions.findIndex((item) => item.id === q.id);
-                  const scored =
-                    answers[q.id]?.score !== null &&
-                    answers[q.id]?.score !== undefined;
+                  const scored = isAnswered(answers[q.id]?.score);
+                  const scoreLabel = formatAnswerScore(answers[q.id]?.score);
                   return (
                     <button
                       key={q.id}
@@ -371,8 +391,8 @@ function QuestionNav({
                       <span className="nav-num">{q.id}</span>
                       <span className="nav-label">{shortQuestion(q.question)}</span>
                       {scored ? (
-                        <span className="nav-check" aria-label="Answered">
-                          ✓
+                        <span className="nav-check" aria-label={`Answered ${scoreLabel}`}>
+                          {answers[q.id]?.score === "na" ? "N/A" : "✓"}
                         </span>
                       ) : (
                         <span className="nav-check placeholder" aria-hidden="true" />
@@ -399,9 +419,49 @@ function slugify(value: string): string {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 }
 
-const SHORT_SCORE_LABELS: Record<Score, string> = {
+const SHORT_SCORE_LABELS: Record<NumericScore, string> = {
   0: "Not started",
   1: "Planned",
   2: "Partial",
   3: "Complete",
 };
+
+function hasWhatCounts(question: Question): boolean {
+  return Boolean(
+    question.evidenceGuidance ||
+      (question.evidenceExamples && question.evidenceExamples.length > 0),
+  );
+}
+
+function WhatCounts({ question }: { question: Question }) {
+  const panelId = useId();
+  return (
+    <details className="what-counts">
+      <summary>What counts?</summary>
+      <div className="what-counts-body" id={panelId}>
+        {question.evidenceGuidance && <p>{question.evidenceGuidance}</p>}
+        {question.evidenceExamples && question.evidenceExamples.length > 0 && (
+          <ul>
+            {question.evidenceExamples.map((example) => (
+              <li key={`${example.audience}-${example.text.slice(0, 24)}`}>
+                <span className="what-counts-audience">
+                  {example.audience === "buyer"
+                    ? "Buyer"
+                    : example.audience === "builder"
+                      ? "Builder"
+                      : "All"}
+                  :
+                </span>{" "}
+                {example.text}
+              </li>
+            ))}
+          </ul>
+        )}
+        <p className="what-counts-note">
+          A feature listing alone cannot establish a 3. For supplier-run controls,
+          show evidence the safeguard operates for your service or tenant.
+        </p>
+      </div>
+    </details>
+  );
+}

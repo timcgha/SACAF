@@ -1,13 +1,14 @@
 {
   "name": "sacaf",
   "private": true,
-  "version": "0.6.0",
+  "version": "0.7.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node scripts/verify-scoring.mjs"
   },
   "dependencies": {
     "@fontsource/figtree": "^5.3.0",

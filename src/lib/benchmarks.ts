@@ -19,6 +19,11 @@ export const PEER_BENCHMARKS: BenchmarkRow[] = [
 export const BENCHMARK_SOURCE =
   "Compared with Saudi Private Sector and Global Private Sector peers · Beta 0.6";
 
+/** Modeled peer means are published for Beta 0.6 coverage only. */
+export function showPeerBenchmarks(version: string): boolean {
+  return version === "0.6" || version === "0.6.1";
+}
+
 export function deltaLabel(yours: number | null, peer: number): string {
   if (yours === null) return "—";
   const delta = yours - peer;

@@ -7,12 +7,15 @@ import {
   formatScore,
   matureItems,
   maturityFor,
+  naItems,
+  numericAnswerCount,
   overallAverage,
   recommendationsNeedingAttention,
   tierAverage,
   tierDescription,
 } from "../lib/scoring";
 import { BenchmarkTable } from "./BenchmarkTable";
+import { showPeerBenchmarks } from "../lib/benchmarks";
 
 interface ReportProps {
   data: SacafData;
@@ -26,8 +29,11 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
   const maturity = maturityFor(overall, data);
   const gaps = recommendationsNeedingAttention(data.questions, answers);
   const mature = matureItems(data.questions, answers);
+  const notApplicable = naItems(data.questions, answers);
+  const scoredCount = numericAnswerCount(data.questions, answers);
   const categories = categoriesInOrder(data.questions);
   const [busy, setBusy] = useState(false);
+  const includeBenchmarks = showPeerBenchmarks(data.version);
 
   async function handleDownload() {
     setBusy(true);
@@ -66,7 +72,18 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
         </div>
       </header>
 
-      <BenchmarkTable data={data} answers={answers} />
+      {includeBenchmarks ? (
+        <BenchmarkTable data={data} answers={answers} />
+      ) : (
+        <section className="section-block" aria-labelledby="benchmarks-pending">
+          <h2 id="benchmarks-pending">Peer benchmarks</h2>
+          <p className="intro">
+            Modeled Saudi and global peer benchmarks remain labeled Beta 0.6.
+            A Beta {data.version} comparison is omitted until affected questions
+            are re-estimated from supporting evidence with compatible coverage.
+          </p>
+        </section>
+      )}
 
       <div className="scoreboard">
         <section className="score-card overall" aria-labelledby="overall-score">
@@ -80,6 +97,13 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
               <p className="maturity-copy">{maturity.description}</p>
             </>
           )}
+          <p className="coverage-line">
+            Coverage: {scoredCount} scored
+            {notApplicable.length > 0
+              ? ` · ${notApplicable.length} marked N/A (excluded from averages)`
+              : ""}{" "}
+            · Beta {data.version}
+          </p>
         </section>
 
         <section className="score-card" aria-labelledby="tier-breakdown">
@@ -136,8 +160,8 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
         <h2 id="recommendations">Detailed recommendations</h2>
         <p className="intro">
           {gaps.length === 0
-            ? "Every control scored a 3. Nice work — keep verifying these stay org-wide."
-            : `The following ${gaps.length} item${gaps.length === 1 ? "" : "s"} scored less than 3 and need attention.`}
+            ? "Every scored control is at 3 (N/A items are excluded). Nice work — keep verifying these stay org-wide."
+            : `The following ${gaps.length} item${gaps.length === 1 ? "" : "s"} scored less than 3 and need attention. N/A items are omitted.`}
         </p>
         <div className="rec-list">
           {gaps.map(({ question, score, notes }) => (
@@ -177,6 +201,23 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
           <p className="intro">These controls are marked fully implemented and verified org-wide.</p>
           <ul className="mature-list">
             {mature.map((q) => (
+              <li key={q.id}>
+                Q{q.id}. {q.question}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {notApplicable.length > 0 && (
+        <section className="section-block" aria-labelledby="na-items">
+          <h2 id="na-items">Marked not applicable</h2>
+          <p className="intro">
+            These count toward completion and report coverage, but are excluded from
+            numeric averages and recommendations.
+          </p>
+          <ul className="mature-list">
+            {notApplicable.map((q) => (
               <li key={q.id}>
                 Q{q.id}. {q.question}
               </li>

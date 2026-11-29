@@ -87,4 +87,85 @@ for (const [id, needle] of [
   assert.ok(q.includes(needle), `Q${id} missing ${needle}`);
 }
 
+function selectPrioritiesLite(questions, answers, catalog) {
+  const byId = new Map(catalog.map((item) => [item.questionId, item]));
+  const candidates = [];
+  for (const question of questions) {
+    const score = answers[question.id]?.score;
+    if (!(score === 0 || score === 1 || score === 2)) continue;
+    const match = byId.get(question.id);
+    candidates.push({
+      id: question.id,
+      score,
+      directRank: match ? match.rank : null,
+      title: match ? match.title : "fallback",
+      tier: question.tier,
+    });
+  }
+  const tierWeight = { Foundational: 0, Operational: 1, Advanced: 2 };
+  candidates.sort((a, b) => {
+    const aDirect = a.directRank !== null;
+    const bDirect = b.directRank !== null;
+    if (aDirect !== bDirect) return aDirect ? -1 : 1;
+    if (aDirect && bDirect && a.directRank !== b.directRank) {
+      return a.directRank - b.directRank;
+    }
+    if (a.score !== b.score) return a.score - b.score;
+    const tierDiff = tierWeight[a.tier] - tierWeight[b.tier];
+    if (tierDiff !== 0) return tierDiff;
+    return a.id - b.id;
+  });
+  return candidates.slice(0, 3);
+}
+
+const catalog06 = [
+  { rank: 1, questionId: 1, title: "Adopt a written AI acceptable-use policy" },
+  { rank: 2, questionId: 2, title: "Complete the organization-wide AI tool inventory" },
+  { rank: 3, questionId: 5, title: "Record each AI system’s origin" },
+  { rank: 9, questionId: 12, title: "Test models for adversarial abuse" },
+  { rank: 10, questionId: 25, title: "Stand up an AI incident response plan" },
+];
+const catalog07 = [
+  { rank: 1, questionId: 1, title: "Adopt a written AI acceptable-use policy" },
+  { rank: 2, questionId: 2, title: "Complete the AI inventory with owners and sources" },
+  { rank: 3, questionId: 5, title: "Enforce confidential-data rules for AI tools" },
+  { rank: 5, questionId: 12, title: "Run security checks before AI releases" },
+  { rank: 10, questionId: 26, title: "Test highest-risk AI workflows for misuse" },
+];
+
+{
+  const answers = allAnswers(data07.questions, (q) =>
+    q.id === 5 || q.id === 12 || q.id === 26 ? 0 : 3,
+  );
+  const picks = selectPrioritiesLite(data07.questions, answers, catalog07);
+  assert.deepEqual(
+    picks.map((p) => p.id),
+    [5, 12, 26],
+  );
+  assert.match(picks[0].title, /confidential/i);
+}
+
+{
+  const answers = allAnswers(data06.questions, (q) =>
+    q.id === 5 || q.id === 12 || q.id === 25 ? 0 : 3,
+  );
+  const picks = selectPrioritiesLite(data06.questions, answers, catalog06);
+  assert.deepEqual(
+    picks.map((p) => p.id),
+    [5, 12, 25],
+  );
+  assert.match(picks[0].title, /origin/i);
+}
+
+{
+  const answers = allAnswers(data07.questions, (q) =>
+    q.id === 1 || q.id === 2 || q.id === 14 ? 1 : 3,
+  );
+  const picks = selectPrioritiesLite(data07.questions, answers, catalog07);
+  assert.deepEqual(
+    picks.map((p) => p.id),
+    [1, 2, 14],
+  );
+}
+
 console.log("verify-scoring: all checks passed");

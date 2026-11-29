@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Answers, SacafData, Tier } from "../types";
 import {
   TIERS,
@@ -14,6 +14,10 @@ import {
   tierAverage,
   tierDescription,
 } from "../lib/scoring";
+import {
+  priorityRecommendationId,
+  selectPriorities,
+} from "../lib/priorities";
 import { BenchmarkTable } from "./BenchmarkTable";
 import { showPeerBenchmarks } from "../lib/benchmarks";
 
@@ -27,13 +31,23 @@ interface ReportProps {
 export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
   const overall = overallAverage(data.questions, answers);
   const maturity = maturityFor(overall, data);
+  const priorities = selectPriorities(data, answers);
   const gaps = recommendationsNeedingAttention(data.questions, answers);
   const mature = matureItems(data.questions, answers);
   const notApplicable = naItems(data.questions, answers);
   const scoredCount = numericAnswerCount(data.questions, answers);
   const categories = categoriesInOrder(data.questions);
   const [busy, setBusy] = useState(false);
+  const [prioritiesOpenByDefault, setPrioritiesOpenByDefault] = useState(false);
   const includeBenchmarks = showPeerBenchmarks(data.version);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 720px)");
+    const sync = () => setPrioritiesOpenByDefault(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   async function handleDownload() {
     setBusy(true);
@@ -50,9 +64,12 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
       <header className="report-header">
         <p className="pill">SACAF Report · Beta {data.version}</p>
         <h1>Executive summary</h1>
-        <p>
-          Review your overall maturity, then use the detailed recommendations to
-          build an action plan for every item scored below 3.
+        <p className="coverage-line">
+          Coverage: {scoredCount} scored
+          {notApplicable.length > 0
+            ? ` · ${notApplicable.length} marked N/A (excluded from averages)`
+            : ""}{" "}
+          · Beta {data.version}
         </p>
         <div className="hero-actions no-print">
           <button
@@ -85,6 +102,60 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
         </section>
       )}
 
+      <section
+        className="section-block priority-block"
+        aria-labelledby="priorities-heading"
+      >
+        <h2 id="priorities-heading">Priorities for the next 30 days</h2>
+        <p className="decision-prompt">
+          What should we focus on in the next 30 days?
+        </p>
+        {priorities.length === 0 ? (
+          <p className="intro">
+            No open gaps scored below 3. Keep verifying controls stay
+            organization-wide.
+          </p>
+        ) : (
+          <ol className="priority-list">
+            {priorities.map((action, index) => (
+              <li key={action.questionId} className="priority-item">
+                <details
+                  className="priority-details"
+                  key={`${action.questionId}-${prioritiesOpenByDefault ? "open" : "closed"}`}
+                  {...(prioritiesOpenByDefault ? { open: true } : {})}
+                >
+                  <summary>
+                    <span className="priority-rank" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    <span className="priority-summary-copy">
+                      <span className="priority-title">{action.title}</span>
+                      <span className="priority-meta">
+                        Q{action.questionId} · Score {action.score} ·{" "}
+                        {action.tier}
+                        <span className="priority-hint" aria-hidden="true">
+                          {" "}
+                          · Why?
+                        </span>
+                      </span>
+                    </span>
+                  </summary>
+                  <div className="priority-panel">
+                    <p className="priority-reason">{action.reason}</p>
+                    <a
+                      className="priority-link"
+                      href={`#${action.recommendationAnchor}`}
+                    >
+                      See recommendation for Q{action.questionId}
+                    </a>
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+
       <div className="scoreboard">
         <section className="score-card overall" aria-labelledby="overall-score">
           <p className="score-eyebrow" id="overall-score">
@@ -97,13 +168,6 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
               <p className="maturity-copy">{maturity.description}</p>
             </>
           )}
-          <p className="coverage-line">
-            Coverage: {scoredCount} scored
-            {notApplicable.length > 0
-              ? ` · ${notApplicable.length} marked N/A (excluded from averages)`
-              : ""}{" "}
-            · Beta {data.version}
-          </p>
         </section>
 
         <section className="score-card" aria-labelledby="tier-breakdown">
@@ -165,7 +229,11 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
         </p>
         <div className="rec-list">
           {gaps.map(({ question, score, notes }) => (
-            <article key={question.id} className="rec-item">
+            <article
+              key={question.id}
+              id={priorityRecommendationId(question.id)}
+              className="rec-item"
+            >
               <h3>
                 Q{question.id}. {question.question}
               </h3>

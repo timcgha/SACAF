@@ -6,14 +6,13 @@ import {
   categoryAverage,
   formatScore,
   matureItems,
-  maturityFor,
   naItems,
   numericAnswerCount,
-  overallAverage,
   recommendationsNeedingAttention,
   tierAverage,
   tierDescription,
 } from "../lib/scoring";
+import { PRIORITIES_HEADING, reportSummary } from "../lib/reportSummary";
 import { BenchmarkTable } from "./BenchmarkTable";
 import { showPeerBenchmarks } from "../lib/benchmarks";
 
@@ -25,14 +24,16 @@ interface ReportProps {
 }
 
 export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
-  const overall = overallAverage(data.questions, answers);
-  const maturity = maturityFor(overall, data);
+  const { scores, maturity, priorities, emptyMessage } = reportSummary(data, answers);
   const gaps = recommendationsNeedingAttention(data.questions, answers);
   const mature = matureItems(data.questions, answers);
   const notApplicable = naItems(data.questions, answers);
   const scoredCount = numericAnswerCount(data.questions, answers);
   const categories = categoriesInOrder(data.questions);
   const [busy, setBusy] = useState(false);
+  const [initiallyExpanded] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(min-width: 640px)").matches,
+  );
   const includeBenchmarks = showPeerBenchmarks(data.version);
 
   async function handleDownload() {
@@ -46,13 +47,48 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
   }
 
   return (
-    <div className="report">
+    <main className="report" aria-labelledby="report-title">
       <header className="report-header">
         <p className="pill">SACAF Report · Beta {data.version}</p>
-        <h1>Executive summary</h1>
-        <p>
-          Review your overall maturity, then use the detailed recommendations to
-          build an action plan for every item scored below 3.
+        <h1 id="report-title">Executive summary</h1>
+        <dl className="decision-scores" aria-label="Maturity scores">
+          {scores.map(({ label, score }) => (
+            <div key={label} className="decision-score">
+              <dt>{label}</dt>
+              <dd>
+                <strong>{formatScore(score)}</strong> <span>/ 3</span>
+                {label === "Overall" && maturity && <small>{maturity.label}</small>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </header>
+
+      <section className="section-block decision-priorities" aria-labelledby="priorities-heading">
+        <h2 id="priorities-heading">{PRIORITIES_HEADING}</h2>
+        {priorities.length ? (
+          <ol className="priority-list">
+            {priorities.map(({ id, title, score, reason }) => (
+              <li key={id}>
+                <details open={initiallyExpanded}>
+                  <summary>
+                    <span className="priority-title">{title}</span>{" "}
+                    <span className="priority-reference">Q{id} · {score}/3</span>
+                  </summary>
+                  <p>{reason}</p>
+                  <a href={`#recommendation-q${id}`}>View Q{id} recommendation</a>
+                </details>
+              </li>
+            ))}
+          </ol>
+        ) : <p>{emptyMessage}</p>}
+      </section>
+
+      <div className="report-tools">
+        <p className="coverage-line">
+          Coverage: {scoredCount} scored
+          {notApplicable.length > 0 && ` · ${notApplicable.length} marked N/A (excluded from averages)`}
+          {" "}· Beta {data.version}
         </p>
         <div className="hero-actions no-print">
           <button
@@ -70,7 +106,7 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
             Start over
           </button>
         </div>
-      </header>
+      </div>
 
       {includeBenchmarks ? (
         <BenchmarkTable data={data} answers={answers} />
@@ -85,51 +121,47 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
         </section>
       )}
 
-      <div className="scoreboard">
-        <section className="score-card overall" aria-labelledby="overall-score">
-          <p className="score-eyebrow" id="overall-score">
-            Overall maturity score
-          </p>
-          <p className="score-value">{formatScore(overall)}</p>
-          {maturity && (
-            <>
-              <p className="maturity-label">{maturity.label} stage</p>
-              <p className="maturity-copy">{maturity.description}</p>
-            </>
-          )}
-          <p className="coverage-line">
-            Coverage: {scoredCount} scored
-            {notApplicable.length > 0
-              ? ` · ${notApplicable.length} marked N/A (excluded from averages)`
-              : ""}{" "}
-            · Beta {data.version}
-          </p>
-        </section>
+      <details className="maturity-details">
+        <summary>Maturity and tier details</summary>
+        <div className="scoreboard">
+          <section className="score-card overall" aria-labelledby="overall-score">
+            <p className="score-eyebrow" id="overall-score">
+              Overall maturity score
+            </p>
+            <p className="score-value">{formatScore(scores[0].score)} / 3</p>
+            {maturity && (
+              <>
+                <p className="maturity-label">{maturity.label} stage</p>
+                <p className="maturity-copy">{maturity.description}</p>
+              </>
+            )}
+          </section>
 
-        <section className="score-card" aria-labelledby="tier-breakdown">
-          <h2 id="tier-breakdown" className="card-title">
-            Tier breakdown
-          </h2>
-          <ul className="tier-list">
-            {TIERS.map((tier) => {
-              const score = tierAverage(tier, data.questions, answers);
-              const desc = tierDescription(tier, score, data);
-              return (
-                <li key={tier} className="tier-item">
-                  <header>
-                    <strong>{tier}</strong>
-                    <span className="tier-score">{formatScore(score)} / 3</span>
-                  </header>
-                  <div className="bar" aria-hidden="true">
-                    <span style={{ width: `${((score ?? 0) / 3) * 100}%` }} />
-                  </div>
-                  {desc && <p className="tier-copy">{desc}</p>}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      </div>
+          <section className="score-card" aria-labelledby="tier-breakdown">
+            <h2 id="tier-breakdown" className="card-title">
+              Tier breakdown
+            </h2>
+            <ul className="tier-list">
+              {TIERS.map((tier) => {
+                const score = tierAverage(tier, data.questions, answers);
+                const desc = tierDescription(tier, score, data);
+                return (
+                  <li key={tier} className="tier-item">
+                    <header>
+                      <strong>{tier}</strong>
+                      <span className="tier-score">{formatScore(score)} / 3</span>
+                    </header>
+                    <div className="bar" aria-hidden="true">
+                      <span style={{ width: `${((score ?? 0) / 3) * 100}%` }} />
+                    </div>
+                    {desc && <p className="tier-copy">{desc}</p>}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        </div>
+      </details>
 
       <section className="section-block" aria-labelledby="category-scores">
         <h2 id="category-scores">Category averages</h2>
@@ -165,7 +197,7 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
         </p>
         <div className="rec-list">
           {gaps.map(({ question, score, notes }) => (
-            <article key={question.id} className="rec-item">
+            <article key={question.id} id={`recommendation-q${question.id}`} tabIndex={-1} className="rec-item">
               <h3>
                 Q{question.id}. {question.question}
               </h3>
@@ -232,6 +264,6 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
         honest answers and may not catch all risks. Use it as a starting point, not a
         full security guarantee. SACAF is for informational purposes only.
       </p>
-    </div>
+    </main>
   );
 }

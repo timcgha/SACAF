@@ -32,6 +32,9 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
   const overall = overallAverage(data.questions, answers);
   const maturity = maturityFor(overall, data);
   const priorities = selectPriorities(data, answers);
+  const priorityPlans = new Map(
+    priorities.map((action) => [action.questionId, action.plan]),
+  );
   const gaps = recommendationsNeedingAttention(data.questions, answers);
   const mature = matureItems(data.questions, answers);
   const notApplicable = naItems(data.questions, answers);
@@ -141,14 +144,32 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
                     </span>
                   </summary>
                   <div className="priority-panel">
-                    <p className="priority-reason">{action.reason}</p>
-                    <a
-                      className="priority-link"
-                      href={`#${action.recommendationAnchor}`}
-                    >
-                      See recommendation for Q{action.questionId}
-                    </a>
-                  </div>
+                      <p className="priority-reason">{action.reason}</p>
+                      <dl className="priority-plan">
+                        <div>
+                          <dt>Next step</dt>
+                          <dd>{action.plan.nextStep}</dd>
+                        </div>
+                        <div>
+                          <dt>Suggested owner</dt>
+                          <dd>{action.plan.suggestedOwner}</dd>
+                        </div>
+                        <div>
+                          <dt>Target window</dt>
+                          <dd>{action.plan.targetWindow}</dd>
+                        </div>
+                        <div>
+                          <dt>Done when</dt>
+                          <dd>{action.plan.doneWhen}</dd>
+                        </div>
+                      </dl>
+                      <a
+                        className="priority-link"
+                        href={`#${action.recommendationAnchor}`}
+                      >
+                        See recommendation for Q{action.questionId}
+                      </a>
+                    </div>
                 </details>
               </li>
             ))}
@@ -228,38 +249,61 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
             : `The following ${gaps.length} item${gaps.length === 1 ? "" : "s"} scored less than 3 and need attention. N/A items are omitted.`}
         </p>
         <div className="rec-list">
-          {gaps.map(({ question, score, notes }) => (
-            <article
-              key={question.id}
-              id={priorityRecommendationId(question.id)}
-              className="rec-item"
-            >
-              <h3>
-                Q{question.id}. {question.question}
-              </h3>
-              <div className="rec-meta">
-                <span className="pill">{question.tier}</span>
-                <span>{question.category}</span>
-                <span className="score-badge">Score {score}</span>
-              </div>
-              <div className="rec-grid">
-                <div>
-                  <h4>Recommendation</h4>
-                  <p className="rec-body">{question.recommendation}</p>
+          {gaps.map(({ question, score, notes }) => {
+            const plan = priorityPlans.get(question.id);
+            return (
+              <article
+                key={question.id}
+                id={priorityRecommendationId(question.id)}
+                className="rec-item"
+              >
+                <h3>
+                  Q{question.id}. {question.question}
+                </h3>
+                <div className="rec-meta">
+                  <span className="pill">{question.tier}</span>
+                  <span>{question.category}</span>
+                  <span className="score-badge">Score {score}</span>
                 </div>
-                <div>
-                  <h4>Impact if not done</h4>
-                  <p className="rec-body">{question.impact}</p>
-                  {notes.trim() && (
-                    <>
-                      <h4 className="notes-heading">Your notes</h4>
-                      <p className="rec-body">{notes}</p>
-                    </>
-                  )}
+                {plan && (
+                  <dl className="priority-plan rec-plan">
+                    <div>
+                      <dt>Next step</dt>
+                      <dd>{plan.nextStep}</dd>
+                    </div>
+                    <div>
+                      <dt>Suggested owner</dt>
+                      <dd>{plan.suggestedOwner}</dd>
+                    </div>
+                    <div>
+                      <dt>Target window</dt>
+                      <dd>{plan.targetWindow}</dd>
+                    </div>
+                    <div>
+                      <dt>Done when</dt>
+                      <dd>{plan.doneWhen}</dd>
+                    </div>
+                  </dl>
+                )}
+                <div className="rec-grid">
+                  <div>
+                    <h4>Recommendation</h4>
+                    <p className="rec-body">{question.recommendation}</p>
+                  </div>
+                  <div>
+                    <h4>Impact if not done</h4>
+                    <p className="rec-body">{question.impact}</p>
+                    {notes.trim() && (
+                      <>
+                        <h4 className="notes-heading">Your notes</h4>
+                        <p className="rec-body">{notes}</p>
+                      </>
+                    )}
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </section>
 

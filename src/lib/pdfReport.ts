@@ -20,6 +20,7 @@ import {
   tierAverage,
   tierDescription,
 } from "./scoring";
+import { formatPlanOwnerWindow } from "./actionPlans";
 import { selectPriorities } from "./priorities";
 
 function wrap(doc: jsPDF, text: string, x: number, y: number, maxWidth: number, lineHeight = 5): number {
@@ -51,6 +52,7 @@ export function downloadSacafReport(data: SacafData, answers: Answers): void {
   const categories = categoriesInOrder(data.questions);
   const includeBenchmarks = showPeerBenchmarks(data.version);
   const priorities = selectPriorities(data, answers);
+  const priorityPlanById = new Map(priorities.map((action) => [action.questionId, action.plan]));
   const date = new Date().toLocaleDateString(undefined, {
     year: "numeric",
     month: "long",
@@ -192,6 +194,7 @@ export function downloadSacafReport(data: SacafData, answers: Answers): void {
       doc.setFontSize(9);
       doc.setTextColor(58, 77, 87);
       y = wrap(doc, action.reason, margin, y, contentWidth, 4.2);
+      y = wrap(doc, formatPlanOwnerWindow(action.plan), margin, y, contentWidth, 4.2);
       y += 3;
     });
   }
@@ -289,6 +292,22 @@ export function downloadSacafReport(data: SacafData, answers: Answers): void {
       doc.setTextColor(92, 113, 124);
       doc.text(`${question.tier} · ${question.category} · Score ${score}`, margin, y);
       y += 5;
+      const plan = priorityPlanById.get(question.id);
+      if (plan) {
+        y = ensureSpace(doc, y, 28);
+        doc.setTextColor(19, 32, 40);
+        doc.setFont("helvetica", "bold");
+        doc.setFontSize(9);
+        doc.text("30-day plan", margin, y);
+        y += 4;
+        doc.setFont("helvetica", "normal");
+        doc.setTextColor(58, 77, 87);
+        y = wrap(doc, `Next step: ${plan.nextStep}`, margin, y, contentWidth, 4.2);
+        y = wrap(doc, `Suggested owner: ${plan.suggestedOwner}`, margin, y, contentWidth, 4.2);
+        y = wrap(doc, `Target window: ${plan.targetWindow}`, margin, y, contentWidth, 4.2);
+        y = wrap(doc, `Done when: ${plan.doneWhen}`, margin, y, contentWidth, 4.2);
+        y += 2;
+      }
       doc.setTextColor(19, 32, 40);
       doc.setFont("helvetica", "bold");
       doc.text("Recommendation", margin, y);

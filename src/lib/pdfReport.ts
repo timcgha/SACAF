@@ -4,6 +4,7 @@ import {
   BENCHMARK_SOURCE,
   PEER_BENCHMARKS,
   deltaLabel,
+  showPeerBenchmarks,
 } from "./benchmarks";
 import {
   TIERS,
@@ -12,6 +13,8 @@ import {
   formatScore,
   matureItems,
   maturityFor,
+  naItems,
+  numericAnswerCount,
   overallAverage,
   recommendationsNeedingAttention,
   tierAverage,
@@ -42,7 +45,10 @@ export function downloadSacafReport(data: SacafData, answers: Answers): void {
   const maturity = maturityFor(overall, data);
   const gaps = recommendationsNeedingAttention(data.questions, answers);
   const mature = matureItems(data.questions, answers);
+  const notApplicable = naItems(data.questions, answers);
+  const scoredCount = numericAnswerCount(data.questions, answers);
   const categories = categoriesInOrder(data.questions);
+  const includeBenchmarks = showPeerBenchmarks(data.version);
   const date = new Date().toLocaleDateString(undefined, {
     year: "numeric",
     month: "long",
@@ -60,6 +66,8 @@ export function downloadSacafReport(data: SacafData, answers: Answers): void {
   doc.text(`Beta ${data.version}  ·  ${date}`, margin, 20);
 
   y = 38;
+  if (includeBenchmarks) {
+
   doc.setTextColor(19, 32, 40);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(14);
@@ -123,6 +131,27 @@ export function downloadSacafReport(data: SacafData, answers: Answers): void {
     values.forEach((value, i) => doc.text(value, colX[i] + 1, y + 4.8));
     y += 7;
   }
+    y += 6;
+  } else {
+    doc.setTextColor(19, 32, 40);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(14);
+    doc.text("Peer benchmarks", margin, y);
+    y += 5;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.setTextColor(92, 113, 124);
+    y = wrap(
+      doc,
+      `Modeled Saudi/global peer benchmarks remain labeled Beta 0.6. A Beta ${data.version} comparison is omitted until affected questions are re-estimated from supporting evidence.`,
+      margin,
+      y,
+      contentWidth,
+      4,
+    );
+    y += 6;
+  }
+
   y += 6;
 
   y = ensureSpace(doc, y, 40);
@@ -145,6 +174,18 @@ export function downloadSacafReport(data: SacafData, answers: Answers): void {
   doc.setFontSize(11);
   doc.text(maturity ? `${maturity.label} stage` : "", margin + 42, y + 17);
   y += 36;
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9);
+  doc.setTextColor(92, 113, 124);
+  y = wrap(
+    doc,
+    `Coverage: ${scoredCount} scored${notApplicable.length ? ` · ${notApplicable.length} N/A (excluded from averages)` : ""} · Beta ${data.version}`,
+    margin,
+    y,
+    contentWidth,
+    4,
+  );
+  y += 4;
 
   if (maturity) {
     doc.setFont("helvetica", "normal");
@@ -251,6 +292,22 @@ export function downloadSacafReport(data: SacafData, answers: Answers): void {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     for (const q of mature) {
+      y = ensureSpace(doc, y, 8);
+      y = wrap(doc, `Q${q.id}. ${q.question}`, margin, y, contentWidth, 4.4);
+      y += 1;
+    }
+  }
+
+  if (notApplicable.length > 0) {
+    y = ensureSpace(doc, y, 16);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(13);
+    doc.setTextColor(19, 32, 40);
+    doc.text("Marked not applicable", margin, y);
+    y += 6;
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    for (const q of notApplicable) {
       y = ensureSpace(doc, y, 8);
       y = wrap(doc, `Q${q.id}. ${q.question}`, margin, y, contentWidth, 4.4);
       y += 1;

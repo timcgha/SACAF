@@ -678,6 +678,124 @@ h3,
   gap: 0.4rem;
 }
 
+.what-counts {
+  margin: 0 0 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 0.15rem 0.75rem 0.15rem;
+}
+
+.what-counts summary {
+  cursor: pointer;
+  list-style: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  color: var(--teal);
+  font-size: 0.92rem;
+}
+
+.what-counts summary::-webkit-details-marker {
+  display: none;
+}
+
+.what-counts summary::before {
+  content: "▸";
+  display: inline-block;
+  width: 1rem;
+  color: var(--muted);
+}
+
+.what-counts[open] summary::before {
+  content: "▾";
+}
+
+.what-counts summary:focus-visible {
+  outline: 2px solid var(--teal-bright);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+.what-counts-body {
+  padding: 0 0 0.75rem;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.what-counts-body p {
+  margin: 0 0 0.55rem;
+}
+
+.what-counts-body ul {
+  margin: 0 0 0.55rem;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.what-counts-audience {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.what-counts-note {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.na-row {
+  margin: 0.65rem 0 0.25rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.na-option {
+  justify-self: start;
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  border-radius: 12px;
+  border: 1px dashed rgba(11, 63, 58, 0.35);
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.na-option[aria-pressed="true"] {
+  border-style: solid;
+  border-color: var(--teal);
+  background: rgba(11, 63, 58, 0.08);
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+
+.na-help {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.coverage-line {
+  margin: 0.75rem 0 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.legacy-banner {
+  margin: 0;
+  max-width: 38rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 12px;
+  border: 1px solid rgba(154, 107, 18, 0.28);
+  background: rgba(243, 224, 212, 0.45);
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
 .score-option {
   display: grid;
   grid-template-columns: 2rem minmax(0, 1fr);

@@ -1,45 +1,43 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import sacaf from "./sacaf.json";
-import type { Answers, SacafData, Score, View } from "./types";
+import type { Answers, Score, View } from "./types";
 import { Landing } from "./components/Landing";
 import { Assessment } from "./components/Assessment";
 import { Report } from "./components/Report";
 import { Privacy } from "./components/Privacy";
 import { answeredCount, isComplete } from "./lib/scoring";
-import { clearAnswers, loadAnswers, saveAnswers } from "./lib/storage";
+import {
+  clearAnswers,
+  emptyAnswersFor,
+  loadAnswers,
+  normalizeLoadedAnswers,
+  resolveInitialVersion,
+  saveAnswers,
+} from "./lib/storage";
 import {
   clearReturnState,
   loadReturnState,
   saveReturnState,
 } from "./lib/returnState";
+import {
+  ACTIVE_VERSION,
+  dataForVersion,
+  type KnownVersion,
+} from "./lib/versions";
 
-const data = sacaf as SacafData;
-
-function emptyAnswers(): Answers {
-  const next: Answers = {};
-  for (const q of data.questions) {
-    next[q.id] = { score: null, notes: "" };
-  }
-  return next;
+function allowNaIdsFor(version: string): Set<number> {
+  const data = dataForVersion(version);
+  return new Set(
+    data.questions.filter((q) => q.allowsNa).map((q) => q.id),
+  );
 }
 
-function mergeLoaded(loaded: Answers): Answers {
-  const base = emptyAnswers();
-  for (const q of data.questions) {
-    const existing = loaded[q.id];
-    if (!existing) continue;
-    base[q.id] = {
-      score:
-        existing.score === 0 ||
-        existing.score === 1 ||
-        existing.score === 2 ||
-        existing.score === 3
-          ? existing.score
-          : null,
-      notes: typeof existing.notes === "string" ? existing.notes : "",
-    };
-  }
-  return base;
+function loadVersionAnswers(version: string): Answers {
+  const data = dataForVersion(version);
+  return normalizeLoadedAnswers(
+    loadAnswers(version),
+    data.questions.map((q) => q.id),
+    allowNaIdsFor(version),
+  );
 }
 
 function isPrivacyHash(): boolean {
@@ -47,22 +45,30 @@ function isPrivacyHash(): boolean {
 }
 
 export default function App() {
+  const [version, setVersion] = useState<KnownVersion>(() =>
+    resolveInitialVersion(),
+  );
+  const data = useMemo(() => dataForVersion(version), [version]);
   const [view, setView] = useState<View>(() =>
     typeof window !== "undefined" && isPrivacyHash() ? "privacy" : "home",
   );
-  const [answers, setAnswers] = useState<Answers>(() => mergeLoaded(loadAnswers()));
+  const [answers, setAnswers] = useState<Answers>(() =>
+    loadVersionAnswers(resolveInitialVersion()),
+  );
   const [index, setIndex] = useState(0);
   const viewRef = useRef(view);
   const indexRef = useRef(index);
+  const versionRef = useRef(version);
 
   useEffect(() => {
     viewRef.current = view;
     indexRef.current = index;
-  }, [view, index]);
+    versionRef.current = version;
+  }, [view, index, version]);
 
   useEffect(() => {
-    saveAnswers(answers);
-  }, [answers]);
+    saveAnswers(answers, version);
+  }, [answers, version]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -72,6 +78,11 @@ export default function App() {
     function restoreFromPrivacy() {
       const ret = loadReturnState();
       clearReturnState();
+      const nextVersion = (ret.version as KnownVersion) || versionRef.current;
+      if (nextVersion !== versionRef.current) {
+        setVersion(nextVersion);
+        setAnswers(loadVersionAnswers(nextVersion));
+      }
       setIndex(ret.index);
       setView(ret.view);
     }
@@ -79,7 +90,7 @@ export default function App() {
     function syncFromHash() {
       if (isPrivacyHash()) {
         if (viewRef.current !== "privacy") {
-          saveReturnState(viewRef.current, indexRef.current);
+          saveReturnState(viewRef.current, indexRef.current, versionRef.current);
         }
         setView("privacy");
         return;
@@ -95,12 +106,25 @@ export default function App() {
 
   const progressCount = useMemo(
     () => answeredCount(data.questions, answers),
-    [answers],
+    [data.questions, answers],
   );
   const complete = useMemo(
     () => isComplete(data.questions, answers),
-    [answers],
+    [data.questions, answers],
   );
+
+  function switchVersion(next: KnownVersion, fresh: boolean) {
+    setVersion(next);
+    if (fresh) {
+      clearAnswers(next);
+      setAnswers(
+        emptyAnswersFor(dataForVersion(next).questions.map((q) => q.id)),
+      );
+    } else {
+      setAnswers(loadVersionAnswers(next));
+    }
+    setIndex(0);
+  }
 
   function setScore(questionId: number, score: Score) {
     setAnswers((prev) => ({
@@ -123,9 +147,7 @@ export default function App() {
   }
 
   function startFresh() {
-    clearAnswers();
-    setAnswers(emptyAnswers());
-    setIndex(0);
+    switchVersion(ACTIVE_VERSION, true);
     setView("assessment");
   }
 
@@ -138,7 +160,7 @@ export default function App() {
   }
 
   function openPrivacy() {
-    saveReturnState(view, index);
+    saveReturnState(view, index, version);
     if (isPrivacyHash()) {
       setView("privacy");
     } else {
@@ -150,7 +172,16 @@ export default function App() {
     const ret = loadReturnState();
     clearReturnState();
     if (isPrivacyHash()) {
-      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${window.location.search}`,
+      );
+    }
+    const nextVersion = (ret.version as KnownVersion) || version;
+    if (nextVersion !== version) {
+      setVersion(nextVersion);
+      setAnswers(loadVersionAnswers(nextVersion));
     }
     setIndex(ret.index);
     setView(ret.view);
@@ -158,11 +189,20 @@ export default function App() {
 
   function goHome() {
     if (isPrivacyHash()) {
-      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${window.location.search}`,
+      );
     }
     clearReturnState();
     setView("home");
   }
+
+  const legacyDraft =
+    version !== ACTIVE_VERSION
+      ? version
+      : null;
 
   return (
     <div className={`app-shell${view === "assessment" ? " is-assessment" : ""}`}>
@@ -208,10 +248,16 @@ export default function App() {
           version={data.version}
           hasProgress={progressCount > 0}
           canViewReport={complete}
+          legacyVersion={legacyDraft}
           onStart={startFresh}
           onContinue={continueAssessment}
           onViewReport={() => setView("report")}
           onOpenPrivacy={openPrivacy}
+          onResumeLegacy={() => {
+            /* already on legacy version via resolveInitialVersion */
+            continueAssessment();
+          }}
+          onStartCurrent={() => startFresh()}
         />
       )}
 

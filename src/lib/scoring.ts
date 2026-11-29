@@ -1,6 +1,7 @@
 import type {
   Answers,
   MaturityLevel,
+  NumericScore,
   Question,
   SacafData,
   Score,
@@ -9,17 +10,26 @@ import type {
 
 export const TIERS: Tier[] = ["Foundational", "Operational", "Advanced"];
 
-export const SCORE_OPTIONS: Score[] = [0, 1, 2, 3];
+export const SCORE_OPTIONS: NumericScore[] = [0, 1, 2, 3];
+
+export function isNumericScore(score: Score | null | undefined): score is NumericScore {
+  return score === 0 || score === 1 || score === 2 || score === 3;
+}
+
+export function isAnswered(score: Score | null | undefined): boolean {
+  return score === "na" || isNumericScore(score);
+}
 
 export function average(values: number[]): number | null {
   if (values.length === 0) return null;
   return values.reduce((a, b) => a + b, 0) / values.length;
 }
 
+/** Numeric scores only — N/A is excluded from averages. */
 export function scoredValues(questions: Question[], answers: Answers): number[] {
   return questions
     .map((q) => answers[q.id]?.score)
-    .filter((s): s is Score => s !== null && s !== undefined);
+    .filter(isNumericScore);
 }
 
 export function categoryAverage(
@@ -48,7 +58,7 @@ export function tierAverage(
   );
 }
 
-/** Match spreadsheet: overall = mean of the three tier averages. */
+/** Overall = mean of the three tier averages (N/A excluded inside each tier). */
 export function overallAverage(
   questions: Question[],
   answers: Answers,
@@ -58,6 +68,7 @@ export function overallAverage(
   return average(tiers as number[]);
 }
 
+/** Assign maturity from the raw score before rounding. */
 export function maturityKey(
   score: number | null,
 ): "initial" | "developing" | "optimized" | null {
@@ -89,13 +100,26 @@ export function formatScore(score: number | null): string {
   return score.toFixed(2);
 }
 
+export function formatAnswerScore(score: Score | null | undefined): string {
+  if (score === "na") return "N/A";
+  if (!isNumericScore(score)) return "—";
+  return String(score);
+}
+
 export function answeredCount(questions: Question[], answers: Answers): number {
-  return questions.filter((q) => answers[q.id]?.score !== null && answers[q.id]?.score !== undefined)
-    .length;
+  return questions.filter((q) => isAnswered(answers[q.id]?.score)).length;
 }
 
 export function isComplete(questions: Question[], answers: Answers): boolean {
   return answeredCount(questions, answers) === questions.length;
+}
+
+export function naCount(questions: Question[], answers: Answers): number {
+  return questions.filter((q) => answers[q.id]?.score === "na").length;
+}
+
+export function numericAnswerCount(questions: Question[], answers: Answers): number {
+  return scoredValues(questions, answers).length;
 }
 
 export function categoriesInOrder(questions: Question[]): string[] {
@@ -112,7 +136,7 @@ export function categoriesInOrder(questions: Question[]): string[] {
 
 export interface RecommendationItem {
   question: Question;
-  score: Score;
+  score: NumericScore;
   notes: string;
 }
 
@@ -124,7 +148,7 @@ export function recommendationsNeedingAttention(
     .map((question) => {
       const answer = answers[question.id];
       const score = answer?.score;
-      if (score === null || score === undefined || score >= 3) return null;
+      if (!isNumericScore(score) || score >= 3) return null;
       return {
         question,
         score,
@@ -139,4 +163,8 @@ export function matureItems(
   answers: Answers,
 ): Question[] {
   return questions.filter((q) => answers[q.id]?.score === 3);
+}
+
+export function naItems(questions: Question[], answers: Answers): Question[] {
+  return questions.filter((q) => answers[q.id]?.score === "na");
 }

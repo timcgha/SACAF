@@ -1077,118 +1077,46 @@ h3,
   overflow-wrap: anywhere;
 }
 
-.benchmark-cards {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.benchmark-card {
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 0.85rem 0.9rem;
-  background: rgba(255, 255, 255, 0.72);
-}
-
-.benchmark-card.is-overall {
-  background: rgba(236, 242, 247, 0.85);
-  border-color: rgba(21, 40, 54, 0.16);
-}
-
-.benchmark-card-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 0.7rem;
-}
-
-.benchmark-card-head h3 {
-  margin: 0;
-  font-size: 1rem;
-  font-family: var(--font-body);
-  letter-spacing: 0;
-}
-
-.benchmark-yours {
-  margin: 0;
-  text-align: right;
-}
-
-.benchmark-yours-label {
-  display: block;
-  font-size: 0.7rem;
+.benchmark-scroll-hint {
+  display: none;
+  margin: -0.45rem 0 0.55rem;
+  font-size: 0.78rem;
   color: var(--muted);
-  font-weight: 600;
 }
 
-.benchmark-yours-value {
-  display: block;
-  font-size: 1.35rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-  color: var(--teal);
-  line-height: 1.1;
-}
-
-.benchmark-card-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.65rem;
-  margin: 0;
-}
-
-.benchmark-card-grid dt {
-  margin: 0 0 0.2rem;
-  font-size: 0.72rem;
-  line-height: 1.25;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.benchmark-card-grid dd {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-}
-
-.benchmark-card-grid .col-saudi,
-.benchmark-table .col-saudi {
-  color: #1f6b4a;
-}
-
-.benchmark-card-grid .col-global,
-.benchmark-table .col-global {
-  color: #1d4f91;
-}
-
-.benchmark-card-grid .col-delta {
-  margin: 0.25rem 0 0;
-  font-size: 0.75rem;
-  font-weight: 600;
+@media (max-width: 359px) {
+  .benchmark-scroll-hint {
+    display: block;
+  }
 }
 
 .benchmark-scroll {
-  display: none;
+  display: block;
+  max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
   margin: 0 -0.15rem;
-  padding: 0 0.15rem 0.15rem;
+  padding: 0 0.15rem 0.35rem;
+  scrollbar-width: thin;
+}
+
+.benchmark-scroll:focus-visible {
+  outline: 2px solid var(--teal-bright);
+  outline-offset: 2px;
 }
 
 .benchmark-table {
   width: 100%;
-  min-width: 40rem;
+  min-width: 19.5rem;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  table-layout: fixed;
+  font-size: 0.78rem;
 }
 
 .benchmark-table th,
 .benchmark-table td {
-  padding: 0.7rem 0.75rem;
+  padding: 0.5rem 0.28rem;
   text-align: left;
   border-bottom: 1px solid var(--line);
   vertical-align: middle;
@@ -1199,10 +1127,12 @@ h3,
 .benchmark-table thead th {
   background: #152836;
   color: #f5f8fa;
-  font-size: 0.78rem;
+  font-size: 0.66rem;
   font-weight: 700;
   text-transform: none;
-  white-space: nowrap;
+  white-space: normal;
+  line-height: 1.2;
+  hyphens: auto;
 }
 
 .benchmark-table thead th:first-child {
@@ -1213,10 +1143,31 @@ h3,
   border-radius: 0 10px 0 0;
 }
 
+.benchmark-table .th-long {
+  display: none;
+}
+
+.benchmark-table .th-short {
+  display: inline;
+}
+
 .benchmark-table tbody th {
   font-weight: 600;
   color: var(--ink);
   background: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+}
+
+.benchmark-table col.col-measure {
+  width: 26%;
+}
+
+.benchmark-table col.col-num {
+  width: 13%;
+}
+
+.benchmark-table col.col-delta-w {
+  width: 14%;
 }
 
 .benchmark-table tbody tr.is-overall th,
@@ -1232,19 +1183,17 @@ h3,
 }
 
 .benchmark-table .col-saudi {
+  color: #1f6b4a;
   background: rgba(31, 107, 74, 0.08);
 }
 
 .benchmark-table .col-global {
+  color: #1d4f91;
   background: rgba(29, 79, 145, 0.08);
 }
 
-.benchmark-table .col-delta,
-.benchmark-card-grid .col-delta {
-  font-weight: 600;
-}
-
 .benchmark-table .col-delta {
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -1262,12 +1211,28 @@ h3,
 }
 
 @media (min-width: 760px) {
-  .benchmark-cards {
-    display: none;
+  .benchmark-table {
+    table-layout: auto;
+    min-width: 0;
+    font-size: 0.9rem;
   }
 
-  .benchmark-scroll {
-    display: block;
+  .benchmark-table th,
+  .benchmark-table td {
+    padding: 0.7rem 0.75rem;
+  }
+
+  .benchmark-table thead th {
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .benchmark-table .th-long {
+    display: inline;
+  }
+
+  .benchmark-table .th-short {
+    display: none;
   }
 }
 

@@ -51,9 +51,6 @@ export function downloadSacafReport(data: SacafData, answers: Answers): void {
   const categories = categoriesInOrder(data.questions);
   const includeBenchmarks = showPeerBenchmarks(data.version);
   const priorities = selectPriorities(data, answers);
-  const foundational = tierAverage("Foundational", data.questions, answers);
-  const operational = tierAverage("Operational", data.questions, answers);
-  const advanced = tierAverage("Advanced", data.questions, answers);
   const date = new Date().toLocaleDateString(undefined, {
     year: "numeric",
     month: "long",
@@ -71,83 +68,6 @@ export function downloadSacafReport(data: SacafData, answers: Answers): void {
   doc.text(`Beta ${data.version}  ·  ${date}`, margin, 20);
 
   y = 38;
-  doc.setTextColor(19, 32, 40);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(16);
-  doc.text("Decision summary", margin, y);
-  y += 6;
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(10);
-  doc.setTextColor(58, 77, 87);
-  doc.text("What should we focus on in the next 30 days?", margin, y);
-  y += 7;
-
-  doc.setFillColor(243, 247, 246);
-  doc.roundedRect(margin, y, contentWidth, 22, 3, 3, "F");
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(9);
-  doc.setTextColor(92, 113, 124);
-  doc.text("Overall", margin + 3, y + 6);
-  doc.text("Foundational", margin + 48, y + 6);
-  doc.text("Operational", margin + 95, y + 6);
-  doc.text("Advanced", margin + 142, y + 6);
-  doc.setTextColor(11, 63, 58);
-  doc.setFontSize(14);
-  doc.text(`${formatScore(overall)} / 3`, margin + 3, y + 14);
-  doc.text(`${formatScore(foundational)} / 3`, margin + 48, y + 14);
-  doc.text(`${formatScore(operational)} / 3`, margin + 95, y + 14);
-  doc.text(`${formatScore(advanced)} / 3`, margin + 142, y + 14);
-  y += 26;
-
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(9);
-  doc.setTextColor(92, 113, 124);
-  const band = maturity ? `${maturity.label} stage` : "Maturity pending";
-  y = wrap(
-    doc,
-    `${band} · Coverage: ${scoredCount} scored${notApplicable.length ? ` · ${notApplicable.length} N/A` : ""} · Beta ${data.version}`,
-    margin,
-    y,
-    contentWidth,
-    4,
-  );
-  y += 4;
-
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(13);
-  doc.setTextColor(19, 32, 40);
-  doc.text("Priorities for the next 30 days", margin, y);
-  y += 6;
-
-  if (priorities.length === 0) {
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(9);
-    doc.setTextColor(58, 77, 87);
-    y = wrap(doc, "No open gaps scored below 3.", margin, y, contentWidth, 4);
-    y += 4;
-  } else {
-    priorities.forEach((action, index) => {
-      y = ensureSpace(doc, y, 16);
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(10);
-      doc.setTextColor(19, 32, 40);
-      y = wrap(
-        doc,
-        `${index + 1}. ${action.title} (Q${action.questionId} · Score ${action.score})`,
-        margin,
-        y,
-        contentWidth,
-        4.5,
-      );
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(9);
-      doc.setTextColor(58, 77, 87);
-      y = wrap(doc, action.reason, margin, y, contentWidth, 4.2);
-      y += 3;
-    });
-  }
-
-  y += 4;
   if (includeBenchmarks) {
 
   doc.setTextColor(19, 32, 40);
@@ -236,12 +156,67 @@ export function downloadSacafReport(data: SacafData, answers: Answers): void {
 
   y += 6;
 
+  y = ensureSpace(doc, y, 28);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(14);
+  doc.setTextColor(19, 32, 40);
+  doc.text("Priorities for the next 30 days", margin, y);
+  y += 5;
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+  doc.setTextColor(58, 77, 87);
+  doc.text("What should we focus on in the next 30 days?", margin, y);
+  y += 6;
+
+  if (priorities.length === 0) {
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(9);
+    doc.setTextColor(58, 77, 87);
+    y = wrap(doc, "No open gaps scored below 3.", margin, y, contentWidth, 4);
+    y += 4;
+  } else {
+    priorities.forEach((action, index) => {
+      y = ensureSpace(doc, y, 16);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(10);
+      doc.setTextColor(19, 32, 40);
+      y = wrap(
+        doc,
+        `${index + 1}. ${action.title} (Q${action.questionId} · Score ${action.score})`,
+        margin,
+        y,
+        contentWidth,
+        4.5,
+      );
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(9);
+      doc.setTextColor(58, 77, 87);
+      y = wrap(doc, action.reason, margin, y, contentWidth, 4.2);
+      y += 3;
+    });
+  }
+
+  y += 4;
+
   y = ensureSpace(doc, y, 24);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(14);
   doc.setTextColor(19, 32, 40);
   doc.text("Detailed findings", margin, y);
   y += 7;
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9);
+  doc.setTextColor(92, 113, 124);
+  y = wrap(
+    doc,
+    `Overall ${formatScore(overall)} / 3${maturity ? ` · ${maturity.label}` : ""} · Coverage: ${scoredCount} scored${notApplicable.length ? ` · ${notApplicable.length} N/A` : ""} · Beta ${data.version}`,
+    margin,
+    y,
+    contentWidth,
+    4,
+  );
+  y += 4;
 
   if (maturity) {
     doc.setFont("helvetica", "normal");

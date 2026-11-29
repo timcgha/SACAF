@@ -31,9 +31,6 @@ interface ReportProps {
 export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
   const overall = overallAverage(data.questions, answers);
   const maturity = maturityFor(overall, data);
-  const foundational = tierAverage("Foundational", data.questions, answers);
-  const operational = tierAverage("Operational", data.questions, answers);
-  const advanced = tierAverage("Advanced", data.questions, answers);
   const priorities = selectPriorities(data, answers);
   const gaps = recommendationsNeedingAttention(data.questions, answers);
   const mature = matureItems(data.questions, answers);
@@ -66,39 +63,7 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
     <div className="report">
       <header className="report-header">
         <p className="pill">SACAF Report · Beta {data.version}</p>
-        <h1>Decision summary</h1>
-        <p className="decision-prompt">
-          What should we focus on in the next 30 days?
-        </p>
-
-        <div
-          className="decision-scores"
-          aria-label="Maturity scores out of 3"
-        >
-          <div className="decision-score decision-score-overall">
-            <span className="decision-score-label">Overall</span>
-            <span className="decision-score-value">{formatScore(overall)}</span>
-            <span className="decision-score-meta">
-              {maturity ? `${maturity.label} · / 3` : "/ 3"}
-            </span>
-          </div>
-          <div className="decision-score">
-            <span className="decision-score-label">Foundational</span>
-            <span className="decision-score-value">{formatScore(foundational)}</span>
-            <span className="decision-score-meta">/ 3</span>
-          </div>
-          <div className="decision-score">
-            <span className="decision-score-label">Operational</span>
-            <span className="decision-score-value">{formatScore(operational)}</span>
-            <span className="decision-score-meta">/ 3</span>
-          </div>
-          <div className="decision-score">
-            <span className="decision-score-label">Advanced</span>
-            <span className="decision-score-value">{formatScore(advanced)}</span>
-            <span className="decision-score-meta">/ 3</span>
-          </div>
-        </div>
-
+        <h1>Executive summary</h1>
         <p className="coverage-line">
           Coverage: {scoredCount} scored
           {notApplicable.length > 0
@@ -106,58 +71,6 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
             : ""}{" "}
           · Beta {data.version}
         </p>
-
-        <section
-          className="priority-block"
-          aria-labelledby="priorities-heading"
-        >
-          <h2 id="priorities-heading">Priorities for the next 30 days</h2>
-          {priorities.length === 0 ? (
-            <p className="intro">
-              No open gaps scored below 3. Keep verifying controls stay
-              organization-wide.
-            </p>
-          ) : (
-            <ol className="priority-list">
-              {priorities.map((action, index) => (
-                <li key={action.questionId} className="priority-item">
-                  <details
-                    className="priority-details"
-                    key={`${action.questionId}-${prioritiesOpenByDefault ? "open" : "closed"}`}
-                    {...(prioritiesOpenByDefault ? { open: true } : {})}
-                  >
-                    <summary>
-                      <span className="priority-rank" aria-hidden="true">
-                        {index + 1}
-                      </span>
-                      <span className="priority-summary-copy">
-                        <span className="priority-title">{action.title}</span>
-                        <span className="priority-meta">
-                          Q{action.questionId} · Score {action.score} ·{" "}
-                          {action.tier}
-                          <span className="priority-hint" aria-hidden="true">
-                            {" "}
-                            · Why?
-                          </span>
-                        </span>
-                      </span>
-                    </summary>
-                    <div className="priority-panel">
-                      <p className="priority-reason">{action.reason}</p>
-                      <a
-                        className="priority-link"
-                        href={`#${action.recommendationAnchor}`}
-                      >
-                        See recommendation for Q{action.questionId}
-                      </a>
-                    </div>
-                  </details>
-                </li>
-              ))}
-            </ol>
-          )}
-        </section>
-
         <div className="hero-actions no-print">
           <button
             type="button"
@@ -189,10 +102,64 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
         </section>
       )}
 
+      <section
+        className="section-block priority-block"
+        aria-labelledby="priorities-heading"
+      >
+        <h2 id="priorities-heading">Priorities for the next 30 days</h2>
+        <p className="decision-prompt">
+          What should we focus on in the next 30 days?
+        </p>
+        {priorities.length === 0 ? (
+          <p className="intro">
+            No open gaps scored below 3. Keep verifying controls stay
+            organization-wide.
+          </p>
+        ) : (
+          <ol className="priority-list">
+            {priorities.map((action, index) => (
+              <li key={action.questionId} className="priority-item">
+                <details
+                  className="priority-details"
+                  key={`${action.questionId}-${prioritiesOpenByDefault ? "open" : "closed"}`}
+                  {...(prioritiesOpenByDefault ? { open: true } : {})}
+                >
+                  <summary>
+                    <span className="priority-rank" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    <span className="priority-summary-copy">
+                      <span className="priority-title">{action.title}</span>
+                      <span className="priority-meta">
+                        Q{action.questionId} · Score {action.score} ·{" "}
+                        {action.tier}
+                        <span className="priority-hint" aria-hidden="true">
+                          {" "}
+                          · Why?
+                        </span>
+                      </span>
+                    </span>
+                  </summary>
+                  <div className="priority-panel">
+                    <p className="priority-reason">{action.reason}</p>
+                    <a
+                      className="priority-link"
+                      href={`#${action.recommendationAnchor}`}
+                    >
+                      See recommendation for Q{action.questionId}
+                    </a>
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+
       <div className="scoreboard">
         <section className="score-card overall" aria-labelledby="overall-score">
           <p className="score-eyebrow" id="overall-score">
-            Overall maturity detail
+            Overall maturity score
           </p>
           <p className="score-value">{formatScore(overall)}</p>
           {maturity && (

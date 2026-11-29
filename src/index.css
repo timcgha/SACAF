@@ -1048,61 +1048,15 @@ h3,
 }
 
 .decision-prompt {
-  margin: 0;
+  margin: 0 0 0.75rem;
   font-size: 1.05rem;
   color: var(--ink-soft);
   font-weight: 600;
 }
 
-.decision-scores {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.55rem;
-  margin-top: 0.35rem;
-}
-
-.decision-score {
-  display: grid;
-  gap: 0.1rem;
-  padding: 0.7rem 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.78);
-  min-width: 0;
-}
-
-.decision-score-overall {
-  background:
-    linear-gradient(160deg, rgba(232, 244, 241, 0.95), rgba(255, 255, 255, 0.96)),
-    #fff;
-  border-color: rgba(11, 63, 58, 0.16);
-}
-
-.decision-score-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--muted);
-  letter-spacing: 0.02em;
-}
-
-.decision-score-value {
-  font-size: 1.45rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-  color: var(--teal);
-  line-height: 1.1;
-}
-
-.decision-score-meta {
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
 .priority-block {
   display: grid;
   gap: 0.55rem;
-  margin-top: 0.35rem;
 }
 
 .priority-block h2 {
@@ -1221,10 +1175,6 @@ h3,
 }
 
 @media (min-width: 720px) {
-  .decision-scores {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
   .priority-hint {
     display: none;
   }

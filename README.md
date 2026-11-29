@@ -4,7 +4,7 @@
 
 ## Web app
 
-This repository includes a browser version of the Beta 0.6 assessment spreadsheet.
+This repository includes a browser version of the Beta 0.6.1 assessment spreadsheet.
 
 ```bash
 npm install
@@ -43,7 +43,7 @@ Overall score is the average of the three tier averages (Foundational, Operation
 
 ## Spreadsheet
 
-`SACAF_Assessment_Beta_0.6.xlsx` remains the original workbook source for questions, recommendations, and rubric text.
+`SACAF_Assessment_Beta_0.6.xlsx` is the original published workbook. Editorial corrections ship as `SACAF_Assessment_Beta_0.6.1.xlsx` (Q9 impact wording, “data poisoning” spelling, Q26 question mark). Scoring and question meanings are unchanged from 0.6.
 
 ## Disclaimers
 

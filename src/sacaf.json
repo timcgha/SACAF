@@ -1,6 +1,6 @@
 {
   "title": "Simple AI Cybersecurity Assessment Framework (SACAF)",
-  "version": "0.6",
+  "version": "0.6.1",
   "scoreLabels": {
     "0": "Not implemented or unknown",
     "1": "Planned or in early discussion",
@@ -115,7 +115,7 @@
       "category": "Data Security and Privacy",
       "question": "Have you performed a gap analysis to see where your AI practices fall short of your data privacy law requirements?",
       "recommendation": "1. Obtain Legal Counsel: The list of applicable laws (e.g., PDPL for Saudi operations, GDPR for European customers) is formally reviewed and signed off on by qualified legal counsel.\n\n2. Map Laws to Business Units: The organization documents which parts of the business are affected by which laws (e.g., \"Our marketing analytics AI must comply with GDPR consent rules\").\n\n3. Communicate Obligations: The key legal obligations are clearly communicated to all relevant teams, especially product and engineering, so they are aware of the rules from the start.",
-      "impact": "Without identifying applicable data privacy laws, an organization will inevitably and "
+      "impact": "Teams may overlook gaps between how they use personal data in AI and the privacy requirements that apply."
     },
     {
       "id": 10,
@@ -241,7 +241,7 @@
       "id": 25,
       "tier": "Advanced",
       "category": "Monitoring and Incident Response",
-      "question": "Do you have a documented plan to respond to AI-specific incidents, such as model hijacking, data poisioning, or the generation of harmful content?",
+      "question": "Do you have a documented plan to respond to AI-specific incidents, such as model hijacking, data poisoning, or the generation of harmful content?",
       "recommendation": "1. Develop Detailed Playbooks: The plan must include specific, step-by-step playbooks for each type of AI incident (e.g., a \"Prompt Injection Playbook,\" a \"Model Poisoning Playbook\"). These playbooks should define clear actions for containment, such as taking a model offline, rolling back to a previous version, or blocking a malicious user.\n\n2. Define a Specialized Team: The plan should formally designate an AI Incident Response Team (AI-IRT) that includes not just security personnel, but also data scientists, ML engineers, and legal counsel who understand the unique aspects of AI systems.\n\n3. Conduct Regular Drills: The plan's effectiveness must be tested through regular tabletop exercises and simulations of AI-specific attacks. This ensures the team is prepared and that the plan works as intended under pressure.",
       "impact": "Without an AI-specific incident response plan, an organization will be unprepared to contain and recover from an attack, leading to prolonged downtime, greater data loss, and severe reputational damage."
     },
@@ -249,7 +249,7 @@
       "id": 26,
       "tier": "Advanced",
       "category": "Adversarial Testing",
-      "question": "Do you perform penetration tests where security experts actively try to attack your AI, for example, by attempting to hijack its instructions (prompt injection) or trick it into leaking sensitive data",
+      "question": "Do you perform penetration tests where security experts actively try to attack your AI, for example, by attempting to hijack its instructions (prompt injection) or trick it into leaking sensitive data?",
       "recommendation": "1. Integrate into the Development Lifecycle: Penetration tests should not be a one-time event before launch. They must be scheduled regularly (e.g., annually) and automatically triggered by any major changes to the AI model or the application's architecture.\n\n2. Adopt a Formal Threat Framework: The tests must be based on a formal AI threat model and systematically cover a wide range of attack vectors defined in an industry framework, such as the MITRE ATLAS™ or OWASP Top 10 for LLMs.\n\n3. Create an Actionable Remediation Process: The findings from each test must be formally tracked, prioritized based on risk, and assigned to development teams with clear deadlines for remediation, ensuring that discovered vulnerabilities are verifiably fixed.",
       "impact": "Without penetration testing, critical vulnerabilities will remain undiscovered and unpatched, leaving the AI system exposed to real-world attacks that can lead to a significant data breach or system compromise."
     },

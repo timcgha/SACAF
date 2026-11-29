@@ -5,10 +5,7 @@ interface LandingProps {
   onContinue: () => void;
   onViewReport: () => void;
   onOpenPrivacy: () => void;
-  onResumeLegacy: () => void;
-  onStartCurrent: () => void;
   canViewReport: boolean;
-  legacyVersion: string | null;
 }
 
 export function Landing({
@@ -18,10 +15,7 @@ export function Landing({
   onContinue,
   onViewReport,
   onOpenPrivacy,
-  onResumeLegacy,
-  onStartCurrent,
   canViewReport,
-  legacyVersion,
 }: LandingProps) {
   return (
     <section className="hero" aria-labelledby="hero-heading">
@@ -33,31 +27,15 @@ export function Landing({
         Foundational, Operational, and Advanced controls, then builds a report
         with targeted recommendations.
       </p>
-      {legacyVersion && (
-        <p className="legacy-banner" role="status">
-          You have a saved Beta {legacyVersion} assessment. Continue it under that
-          version, or start a new Beta 0.7 assessment (answers are stored separately).
-        </p>
-      )}
       <div className="hero-actions">
         {hasProgress ? (
           <>
-            <button
-              type="button"
-              className="primary-btn"
-              onClick={legacyVersion ? onResumeLegacy : onContinue}
-            >
-              Continue Beta {version}
+            <button type="button" className="primary-btn" onClick={onContinue}>
+              Continue assessment
             </button>
-            {legacyVersion ? (
-              <button type="button" className="secondary-btn" onClick={onStartCurrent}>
-                Start Beta 0.7
-              </button>
-            ) : (
-              <button type="button" className="secondary-btn" onClick={onStart}>
-                Start over
-              </button>
-            )}
+            <button type="button" className="secondary-btn" onClick={onStart}>
+              Start over
+            </button>
           </>
         ) : (
           <button type="button" className="primary-btn" onClick={onStart}>

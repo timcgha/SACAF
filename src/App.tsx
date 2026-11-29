@@ -10,7 +10,6 @@ import {
   emptyAnswersFor,
   loadAnswers,
   normalizeLoadedAnswers,
-  resolveInitialVersion,
   saveAnswers,
 } from "./lib/storage";
 import {
@@ -18,25 +17,19 @@ import {
   loadReturnState,
   saveReturnState,
 } from "./lib/returnState";
-import {
-  ACTIVE_VERSION,
-  dataForVersion,
-  type KnownVersion,
-} from "./lib/versions";
+import { ACTIVE_VERSION, assessmentData } from "./lib/versions";
 
-function allowNaIdsFor(version: string): Set<number> {
-  const data = dataForVersion(version);
-  return new Set(
-    data.questions.filter((q) => q.allowsNa).map((q) => q.id),
-  );
+const data = assessmentData();
+
+function allowNaIds(): Set<number> {
+  return new Set(data.questions.filter((q) => q.allowsNa).map((q) => q.id));
 }
 
-function loadVersionAnswers(version: string): Answers {
-  const data = dataForVersion(version);
+function loadAssessmentAnswers(): Answers {
   return normalizeLoadedAnswers(
-    loadAnswers(version),
+    loadAnswers(ACTIVE_VERSION),
     data.questions.map((q) => q.id),
-    allowNaIdsFor(version),
+    allowNaIds(),
   );
 }
 
@@ -45,30 +38,22 @@ function isPrivacyHash(): boolean {
 }
 
 export default function App() {
-  const [version, setVersion] = useState<KnownVersion>(() =>
-    resolveInitialVersion(),
-  );
-  const data = useMemo(() => dataForVersion(version), [version]);
   const [view, setView] = useState<View>(() =>
     typeof window !== "undefined" && isPrivacyHash() ? "privacy" : "home",
   );
-  const [answers, setAnswers] = useState<Answers>(() =>
-    loadVersionAnswers(resolveInitialVersion()),
-  );
+  const [answers, setAnswers] = useState<Answers>(() => loadAssessmentAnswers());
   const [index, setIndex] = useState(0);
   const viewRef = useRef(view);
   const indexRef = useRef(index);
-  const versionRef = useRef(version);
 
   useEffect(() => {
     viewRef.current = view;
     indexRef.current = index;
-    versionRef.current = version;
-  }, [view, index, version]);
+  }, [view, index]);
 
   useEffect(() => {
-    saveAnswers(answers, version);
-  }, [answers, version]);
+    saveAnswers(answers, ACTIVE_VERSION);
+  }, [answers]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -78,11 +63,6 @@ export default function App() {
     function restoreFromPrivacy() {
       const ret = loadReturnState();
       clearReturnState();
-      const nextVersion = (ret.version as KnownVersion) || versionRef.current;
-      if (nextVersion !== versionRef.current) {
-        setVersion(nextVersion);
-        setAnswers(loadVersionAnswers(nextVersion));
-      }
       setIndex(ret.index);
       setView(ret.view);
     }
@@ -90,7 +70,7 @@ export default function App() {
     function syncFromHash() {
       if (isPrivacyHash()) {
         if (viewRef.current !== "privacy") {
-          saveReturnState(viewRef.current, indexRef.current, versionRef.current);
+          saveReturnState(viewRef.current, indexRef.current);
         }
         setView("privacy");
         return;
@@ -106,25 +86,12 @@ export default function App() {
 
   const progressCount = useMemo(
     () => answeredCount(data.questions, answers),
-    [data.questions, answers],
+    [answers],
   );
   const complete = useMemo(
     () => isComplete(data.questions, answers),
-    [data.questions, answers],
+    [answers],
   );
-
-  function switchVersion(next: KnownVersion, fresh: boolean) {
-    setVersion(next);
-    if (fresh) {
-      clearAnswers(next);
-      setAnswers(
-        emptyAnswersFor(dataForVersion(next).questions.map((q) => q.id)),
-      );
-    } else {
-      setAnswers(loadVersionAnswers(next));
-    }
-    setIndex(0);
-  }
 
   function setScore(questionId: number, score: Score) {
     setAnswers((prev) => ({
@@ -147,7 +114,9 @@ export default function App() {
   }
 
   function startFresh() {
-    switchVersion(ACTIVE_VERSION, true);
+    clearAnswers(ACTIVE_VERSION);
+    setAnswers(emptyAnswersFor(data.questions.map((q) => q.id)));
+    setIndex(0);
     setView("assessment");
   }
 
@@ -160,7 +129,7 @@ export default function App() {
   }
 
   function openPrivacy() {
-    saveReturnState(view, index, version);
+    saveReturnState(view, index);
     if (isPrivacyHash()) {
       setView("privacy");
     } else {
@@ -178,11 +147,6 @@ export default function App() {
         `${window.location.pathname}${window.location.search}`,
       );
     }
-    const nextVersion = (ret.version as KnownVersion) || version;
-    if (nextVersion !== version) {
-      setVersion(nextVersion);
-      setAnswers(loadVersionAnswers(nextVersion));
-    }
     setIndex(ret.index);
     setView(ret.view);
   }
@@ -198,11 +162,6 @@ export default function App() {
     clearReturnState();
     setView("home");
   }
-
-  const legacyDraft =
-    version !== ACTIVE_VERSION
-      ? version
-      : null;
 
   return (
     <div className={`app-shell${view === "assessment" ? " is-assessment" : ""}`}>
@@ -248,16 +207,10 @@ export default function App() {
           version={data.version}
           hasProgress={progressCount > 0}
           canViewReport={complete}
-          legacyVersion={legacyDraft}
           onStart={startFresh}
           onContinue={continueAssessment}
           onViewReport={() => setView("report")}
           onOpenPrivacy={openPrivacy}
-          onResumeLegacy={() => {
-            /* already on legacy version via resolveInitialVersion */
-            continueAssessment();
-          }}
-          onStartCurrent={() => startFresh()}
         />
       )}
 

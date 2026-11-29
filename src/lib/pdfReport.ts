@@ -50,7 +50,7 @@ export function downloadSacafReport(data: SacafData, answers: Answers): void {
   const notApplicable = naItems(data.questions, answers);
   const scoredCount = numericAnswerCount(data.questions, answers);
   const categories = categoriesInOrder(data.questions);
-  const includeBenchmarks = showPeerBenchmarks(data.version);
+  const includeBenchmarks = showPeerBenchmarks();
   const priorities = selectPriorities(data, answers);
   const priorityPlanById = new Map(priorities.map((action) => [action.questionId, action.plan]));
   const date = new Date().toLocaleDateString(undefined, {
@@ -147,7 +147,7 @@ export function downloadSacafReport(data: SacafData, answers: Answers): void {
     doc.setTextColor(92, 113, 124);
     y = wrap(
       doc,
-      `Modeled Saudi/global peer benchmarks remain labeled Beta 0.6. A Beta ${data.version} comparison is omitted until affected questions are re-estimated from supporting evidence.`,
+      `Peer benchmarks are not shown yet. They will appear once modeled Saudi and global peer means are re-estimated for the current question set.`,
       margin,
       y,
       contentWidth,

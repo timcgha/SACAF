@@ -42,82 +42,8 @@ function reasonFor(
   return `Q${question.id} scored ${score} (${scoreLabel(score)}), so ${focus} belongs in the next 30 days.`;
 }
 
-/** Beta 0.6 / 0.6.1 direct matches — wording matches those question texts. */
-const DIRECT_MATCHES_0_6: DirectMatch[] = [
-  {
-    rank: 1,
-    questionId: 1,
-    title: "Adopt a written AI acceptable-use policy",
-    reason: (score, q) =>
-      reasonFor("setting clear AI use rules before more tools spread", score, q),
-  },
-  {
-    rank: 2,
-    questionId: 2,
-    title: "Complete the organization-wide AI tool inventory",
-    reason: (score, q) =>
-      reasonFor("closing Shadow AI blind spots with a named inventory", score, q),
-  },
-  {
-    rank: 3,
-    questionId: 5,
-    title: "Record each AI system’s origin",
-    reason: (score, q) =>
-      reasonFor("identifying SaaS, open-source, or in-house supply-chain risk", score, q),
-  },
-  {
-    rank: 4,
-    questionId: 3,
-    title: "Designate an AI tool approver",
-    reason: (score, q) =>
-      reasonFor("stopping unmanaged tool adoption at the gate", score, q),
-  },
-  {
-    rank: 5,
-    questionId: 8,
-    title: "Keep real customer data out of AI testing and training",
-    reason: (score, q) =>
-      reasonFor("stopping production customer data from entering test or training sets", score, q),
-  },
-  {
-    rank: 6,
-    questionId: 15,
-    title: "Harden prompts against injection",
-    reason: (score, q) =>
-      reasonFor("blocking untrusted text from hijacking model instructions", score, q),
-  },
-  {
-    rank: 7,
-    questionId: 21,
-    title: "Restrict AI tool permissions",
-    reason: (score, q) =>
-      reasonFor("limiting what a compromised agent can reach or send", score, q),
-  },
-  {
-    rank: 8,
-    questionId: 9,
-    title: "Close AI privacy-law gaps",
-    reason: (score, q) =>
-      reasonFor("aligning AI data use with applicable privacy duties", score, q),
-  },
-  {
-    rank: 9,
-    questionId: 12,
-    title: "Test models for adversarial abuse",
-    reason: (score, q) =>
-      reasonFor("catching easy model tricks before they hit production", score, q),
-  },
-  {
-    rank: 10,
-    questionId: 25,
-    title: "Stand up an AI incident response plan",
-    reason: (score, q) =>
-      reasonFor("preparing containment when an AI-specific incident hits", score, q),
-  },
-];
-
-/** Beta 0.7 direct matches — wording matches revised 0.7 prompts. */
-const DIRECT_MATCHES_0_7: DirectMatch[] = [
+/** Direct-match catalog — wording matches the current assessment prompts. */
+const DIRECT_MATCHES: DirectMatch[] = [
   {
     rank: 1,
     questionId: 1,
@@ -190,11 +116,6 @@ const DIRECT_MATCHES_0_7: DirectMatch[] = [
   },
 ];
 
-function catalogForVersion(version: string): DirectMatch[] {
-  if (version === "0.7") return DIRECT_MATCHES_0_7;
-  return DIRECT_MATCHES_0_6;
-}
-
 function recommendationAnchor(questionId: number): string {
   return `recommendation-q${questionId}`;
 }
@@ -228,18 +149,17 @@ interface Candidate {
  * Deterministic 30-day priority picker shared by the web report and PDF.
  *
  * 1. Eligible: answered numeric scores 0, 1, or 2 (N/A and 3 are out).
- * 2. Rank direct matches first (version catalog order).
+ * 2. Rank direct matches first (catalog order).
  * 3. Spillover: remaining gaps by score ascending, then Foundational →
  *    Operational → Advanced, then question id.
- * 4. Return up to three distinct actions with version-matched titles.
+ * 4. Return up to three distinct actions with matched titles and plans.
  */
 export function selectPriorities(
   data: SacafData,
   answers: Answers,
   limit = 3,
 ): PriorityAction[] {
-  const catalog = catalogForVersion(data.version);
-  const byId = new Map(catalog.map((item) => [item.questionId, item]));
+  const byId = new Map(DIRECT_MATCHES.map((item) => [item.questionId, item]));
 
   const candidates: Candidate[] = [];
   for (const question of data.questions) {
@@ -269,7 +189,7 @@ export function selectPriorities(
   });
 
   return candidates.slice(0, limit).flatMap((item) => {
-    const plan = buildActionPlan(data.version, item.question.id, item.score);
+    const plan = buildActionPlan(item.question.id, item.score);
     if (!plan) return [];
     return [
       {

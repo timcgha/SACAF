@@ -8,7 +8,7 @@ export interface BenchmarkRow {
   global: number;
 }
 
-/** SACAF peer benchmarks — Saudi Arabia and global private sector (Beta 0.6). */
+/** Peer means held for a future refresh against the current question set. */
 export const PEER_BENCHMARKS: BenchmarkRow[] = [
   { measure: "Overall", saudi: 0.88, global: 0.74 },
   { measure: "Foundational", saudi: 1.06, global: 0.87 },
@@ -17,11 +17,11 @@ export const PEER_BENCHMARKS: BenchmarkRow[] = [
 ];
 
 export const BENCHMARK_SOURCE =
-  "Compared with Saudi Private Sector and Global Private Sector peers · Beta 0.6";
+  "Compared with Saudi Private Sector and Global Private Sector peers";
 
-/** Modeled peer means are published for Beta 0.6 coverage only. */
-export function showPeerBenchmarks(version: string): boolean {
-  return version === "0.6" || version === "0.6.1";
+/** Peer comparison is withheld until means are re-estimated for the current questions. */
+export function showPeerBenchmarks(): boolean {
+  return false;
 }
 
 export function deltaLabel(yours: number | null, peer: number): string {

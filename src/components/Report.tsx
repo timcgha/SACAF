@@ -42,7 +42,7 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
   const categories = categoriesInOrder(data.questions);
   const [busy, setBusy] = useState(false);
   const [prioritiesOpenByDefault, setPrioritiesOpenByDefault] = useState(false);
-  const includeBenchmarks = showPeerBenchmarks(data.version);
+  const includeBenchmarks = showPeerBenchmarks();
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 720px)");
@@ -98,9 +98,9 @@ export function Report({ data, answers, onEditAnswers, onReset }: ReportProps) {
         <section className="section-block" aria-labelledby="benchmarks-pending">
           <h2 id="benchmarks-pending">Peer benchmarks</h2>
           <p className="intro">
-            Modeled Saudi and global peer benchmarks remain labeled Beta 0.6.
-            A Beta {data.version} comparison is omitted until affected questions
-            are re-estimated from supporting evidence with compatible coverage.
+            Peer benchmarks are not shown yet. They will appear once modeled
+            Saudi and global peer means are re-estimated for the current
+            question set.
           </p>
         </section>
       )}

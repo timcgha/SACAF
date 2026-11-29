@@ -13,12 +13,54 @@ interface BenchmarkTableProps {
 
 export function BenchmarkTable({ data, answers }: BenchmarkTableProps) {
   const overall = overallAverage(data.questions, answers);
+  const rows = PEER_BENCHMARKS.map((row) => {
+    const yours =
+      row.measure === "Overall"
+        ? overall
+        : tierAverage(row.measure, data.questions, answers);
+    return {
+      ...row,
+      yours,
+      vsSaudi: deltaLabel(yours, row.saudi),
+      vsGlobal: deltaLabel(yours, row.global),
+    };
+  });
 
   return (
     <section className="section-block benchmark-block" aria-labelledby="benchmarks">
       <h2 id="benchmarks">Peer benchmarks</h2>
       <p className="intro">{BENCHMARK_SOURCE}</p>
-      <div className="benchmark-scroll">
+
+      <div className="benchmark-cards" aria-label="Peer benchmarks by measure">
+        {rows.map((row) => (
+          <article
+            key={row.measure}
+            className={`benchmark-card${row.measure === "Overall" ? " is-overall" : ""}`}
+          >
+            <header className="benchmark-card-head">
+              <h3>{row.measure}</h3>
+              <p className="benchmark-yours">
+                <span className="benchmark-yours-label">Your score</span>
+                <span className="benchmark-yours-value">{formatScore(row.yours)}</span>
+              </p>
+            </header>
+            <dl className="benchmark-card-grid">
+              <div>
+                <dt>Saudi Private Sector</dt>
+                <dd className="col-saudi">{row.saudi.toFixed(2)}</dd>
+                <p className={deltaClass(row.vsSaudi)}>{row.vsSaudi} vs Saudi</p>
+              </div>
+              <div>
+                <dt>Global Private Sector</dt>
+                <dd className="col-global">{row.global.toFixed(2)}</dd>
+                <p className={deltaClass(row.vsGlobal)}>{row.vsGlobal} vs Global</p>
+              </div>
+            </dl>
+          </article>
+        ))}
+      </div>
+
+      <div className="benchmark-scroll" aria-label="Peer benchmarks table">
         <table className="benchmark-table">
           <thead>
             <tr>
@@ -31,27 +73,19 @@ export function BenchmarkTable({ data, answers }: BenchmarkTableProps) {
             </tr>
           </thead>
           <tbody>
-            {PEER_BENCHMARKS.map((row) => {
-              const yours =
-                row.measure === "Overall"
-                  ? overall
-                  : tierAverage(row.measure, data.questions, answers);
-              const vsSaudi = deltaLabel(yours, row.saudi);
-              const vsGlobal = deltaLabel(yours, row.global);
-              return (
-                <tr
-                  key={row.measure}
-                  className={row.measure === "Overall" ? "is-overall" : undefined}
-                >
-                  <th scope="row">{row.measure}</th>
-                  <td className="col-yours">{formatScore(yours)}</td>
-                  <td className="col-saudi">{row.saudi.toFixed(2)}</td>
-                  <td className="col-global">{row.global.toFixed(2)}</td>
-                  <td className={deltaClass(vsSaudi)}>{vsSaudi}</td>
-                  <td className={deltaClass(vsGlobal)}>{vsGlobal}</td>
-                </tr>
-              );
-            })}
+            {rows.map((row) => (
+              <tr
+                key={row.measure}
+                className={row.measure === "Overall" ? "is-overall" : undefined}
+              >
+                <th scope="row">{row.measure}</th>
+                <td className="col-yours">{formatScore(row.yours)}</td>
+                <td className="col-saudi">{row.saudi.toFixed(2)}</td>
+                <td className="col-global">{row.global.toFixed(2)}</td>
+                <td className={deltaClass(row.vsSaudi)}>{row.vsSaudi}</td>
+                <td className={deltaClass(row.vsGlobal)}>{row.vsGlobal}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>

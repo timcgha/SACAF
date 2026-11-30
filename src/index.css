@@ -1597,7 +1597,57 @@ h3,
 
 .footer-note.is-compact {
   margin-top: 0.75rem;
-  justify-content: flex-end;
+  justify-content: flex-start;
+}
+
+.footer-info {
+  flex: 1 1 16rem;
+  max-width: 40rem;
+  line-height: 1.45;
+}
+
+.footer-credit {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.4rem;
+  row-gap: 0.2rem;
+  margin: 0;
+  max-width: 100%;
+  line-height: 1.45;
+}
+
+.footer-credit-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  white-space: nowrap;
+}
+
+.footer-sep {
+  color: var(--muted);
+}
+
+.footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.15rem;
+  margin: -0.35rem 0;
+  color: var(--teal-mid);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  border-radius: 6px;
+}
+
+.footer-link:hover {
+  color: var(--teal);
+}
+
+.footer-link:focus-visible {
+  outline: 2px solid var(--teal-bright);
+  outline-offset: 3px;
 }
 
 .privacy-line {

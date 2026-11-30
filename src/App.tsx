@@ -239,21 +239,42 @@ export default function App() {
 
       <footer className={`footer-note${view === "assessment" ? " is-compact" : ""}`}>
         {view !== "assessment" && (
-          <span>
+          <span className="footer-info">
             Based on the Simple AI Cybersecurity Assessment Framework spreadsheet
             (Beta {data.version}). Created for informational self-assessment use.
           </span>
         )}
-        <a
-          href="#privacy"
-          className="privacy-link"
-          onClick={(event) => {
-            event.preventDefault();
-            openPrivacy();
-          }}
-        >
-          Privacy
-        </a>
+        <p className="footer-credit">
+          <span>Created by Logan Simpson</span>
+          <span className="footer-credit-item">
+            <span className="footer-sep" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="https://leancyberadvisory.com/"
+              className="footer-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Lean Cyber Advisory
+            </a>
+          </span>
+          <span className="footer-credit-item">
+            <span className="footer-sep" aria-hidden="true">
+              ·
+            </span>
+            <a
+              href="#privacy"
+              className="footer-link"
+              onClick={(event) => {
+                event.preventDefault();
+                openPrivacy();
+              }}
+            >
+              Privacy
+            </a>
+          </span>
+        </p>
       </footer>
     </div>
   );

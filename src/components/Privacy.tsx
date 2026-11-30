@@ -27,6 +27,11 @@ export function Privacy({ onBack }: PrivacyProps) {
           server. Peer benchmark numbers shown in the report are fixed reference
           values built into the app, not scores calculated from your responses.
         </p>
+        <p>
+          The hosting provider may collect anonymized page-view counts (for
+          example how many times the site is opened). That traffic data does not
+          include your assessment answers or notes.
+        </p>
       </div>
       <div className="hero-actions">
         <button type="button" className="primary-btn" onClick={onBack}>

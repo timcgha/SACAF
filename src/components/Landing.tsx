@@ -21,7 +21,7 @@ export function Landing({
     <section className="hero" aria-labelledby="hero-heading">
       <div className="hero-visual" aria-hidden="true" />
       <p className="brand hero-brand">SACAF</p>
-      <h1 id="hero-heading">Check your AI cybersecurity maturity in about 30 minutes.</h1>
+      <h1 id="hero-heading">Check your AI cybersecurity maturity in about 3 minutes.</h1>
       <p className="lede">
         Answer 30 plain-language questions on a 0–3 scale. SACAF scores your
         Foundational, Operational, and Advanced controls, then builds a report

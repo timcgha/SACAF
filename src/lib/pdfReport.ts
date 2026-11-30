@@ -344,17 +344,33 @@ export function downloadSacafReport(data: SacafData, answers: Answers): void {
     }
   }
 
-  y = ensureSpace(doc, y, 18);
+  const notice =
+    "This tool provides a high-level self-assessment and is not a substitute for professional audits, penetration tests, or expert advice. Informational use only.";
+  const noticeLineHeight = 3.8;
+  const creditLineHeight = 4.2;
+  const creditGap = 3.2;
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(8);
-  doc.setTextColor(92, 113, 124);
-  wrap(
+  const noticeLines = doc.splitTextToSize(notice, contentWidth) as string[];
+  const noticeHeight = noticeLines.length * noticeLineHeight;
+  // Keep the notice and creator credit on the same page so the credit is never alone.
+  y = ensureSpace(
     doc,
-    "This tool provides a high-level self-assessment and is not a substitute for professional audits, penetration tests, or expert advice. Informational use only.",
-    margin,
     y,
-    contentWidth,
-    3.8,
+    noticeHeight + creditGap + creditLineHeight + 2,
   );
+  doc.setTextColor(92, 113, 124);
+  doc.text(noticeLines, margin, y);
+  y += noticeHeight + creditGap;
+
+  const creditPrefix = "Created by Logan Simpson · ";
+  const firmName = "Lean Cyber Advisory";
+  const firmUrl = "https://leancyberadvisory.com/";
+  doc.setTextColor(92, 113, 124);
+  doc.text(creditPrefix, margin, y);
+  const prefixWidth = doc.getTextWidth(creditPrefix);
+  doc.setTextColor(14, 116, 144);
+  doc.textWithLink(firmName, margin + prefixWidth, y, { url: firmUrl });
 
   doc.save(`SACAF-Report-Beta-${data.version}.pdf`);
 }

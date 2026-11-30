@@ -1,4 +1,5 @@
 import type { Answers, NumericScore, Question, SacafData, Tier } from "../types";
+import { buildActionPlan, type ActionPlan } from "./actionPlans";
 import { isNumericScore } from "./scoring";
 
 export interface PriorityAction {
@@ -9,6 +10,7 @@ export interface PriorityAction {
   title: string;
   reason: string;
   recommendationAnchor: string;
+  plan: ActionPlan;
 }
 
 interface DirectMatch {
@@ -73,9 +75,9 @@ const DIRECT_MATCHES_0_6: DirectMatch[] = [
   {
     rank: 5,
     questionId: 8,
-    title: "Encrypt AI models and training data at rest",
+    title: "Keep real customer data out of AI testing and training",
     reason: (score, q) =>
-      reasonFor("protecting high-value AI assets already in use", score, q),
+      reasonFor("stopping production customer data from entering test or training sets", score, q),
   },
   {
     rank: 6,
@@ -266,15 +268,22 @@ export function selectPriorities(
     return a.question.id - b.question.id;
   });
 
-  return candidates.slice(0, limit).map((item) => ({
-    questionId: item.question.id,
-    score: item.score,
-    tier: item.question.tier,
-    category: item.question.category,
-    title: item.title,
-    reason: item.reason,
-    recommendationAnchor: recommendationAnchor(item.question.id),
-  }));
+  return candidates.slice(0, limit).flatMap((item) => {
+    const plan = buildActionPlan(data.version, item.question.id, item.score);
+    if (!plan) return [];
+    return [
+      {
+        questionId: item.question.id,
+        score: item.score,
+        tier: item.question.tier,
+        category: item.question.category,
+        title: item.title,
+        reason: item.reason,
+        recommendationAnchor: recommendationAnchor(item.question.id),
+        plan,
+      },
+    ];
+  });
 }
 
 export function priorityRecommendationId(questionId: number): string {

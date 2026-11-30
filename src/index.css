@@ -1156,6 +1156,40 @@ h3,
   line-height: 1.45;
 }
 
+.priority-plan {
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.priority-plan > div {
+  margin: 0;
+}
+
+.priority-plan dt {
+  margin: 0 0 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.priority-plan dd {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.rec-plan {
+  margin: 0 0 0.85rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(236, 242, 247, 0.55);
+}
+
 .priority-link {
   justify-self: start;
   font-size: 0.88rem;

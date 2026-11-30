@@ -1,7 +1,12 @@
 import type { Answers, Score } from "../types";
-import { ACTIVE_VERSION, isKnownVersion, type KnownVersion } from "./versions";
+import { ACTIVE_VERSION } from "./versions";
 
-function storageKey(version: string): string {
+const LEGACY_STORAGE_KEYS = [
+  "sacaf-assessment-v0.6",
+  "sacaf-assessment-v0.6.1",
+];
+
+function storageKey(version: string = ACTIVE_VERSION): string {
   return `sacaf-assessment-v${version}`;
 }
 
@@ -20,9 +25,20 @@ function normalizeScore(value: unknown): Score | null {
   return null;
 }
 
-/** Load answers for one versioned key only — never cross-fill across versions. */
-export function loadAnswers(version: string): Answers {
+/** Drop saved drafts from retired Beta versions. */
+export function clearLegacyDrafts(): void {
   try {
+    for (const key of LEGACY_STORAGE_KEYS) {
+      localStorage.removeItem(key);
+    }
+  } catch {
+    // ignore quota / private-mode failures
+  }
+}
+
+export function loadAnswers(version: string = ACTIVE_VERSION): Answers {
+  try {
+    clearLegacyDrafts();
     const raw = localStorage.getItem(storageKey(version));
     if (!raw) return {};
     return parseAnswers(raw) ?? {};
@@ -31,32 +47,22 @@ export function loadAnswers(version: string): Answers {
   }
 }
 
-export function saveAnswers(answers: Answers, version: string): void {
+export function saveAnswers(
+  answers: Answers,
+  version: string = ACTIVE_VERSION,
+): void {
   localStorage.setItem(storageKey(version), JSON.stringify(answers));
 }
 
-export function clearAnswers(version: string): void {
+export function clearAnswers(version: string = ACTIVE_VERSION): void {
   localStorage.removeItem(storageKey(version));
 }
 
-export function hasSavedAnswers(version: string): boolean {
+export function hasSavedAnswers(version: string = ACTIVE_VERSION): boolean {
   const answers = loadAnswers(version);
   return Object.values(answers).some(
     (a) => normalizeScore(a?.score) !== null || Boolean(a?.notes?.trim()),
   );
-}
-
-/** Prefer an in-progress active draft; otherwise surface the newest legacy draft. */
-export function resolveInitialVersion(): KnownVersion {
-  if (hasSavedAnswers(ACTIVE_VERSION)) return ACTIVE_VERSION;
-  for (const version of ["0.6.1", "0.6"] as const) {
-    if (hasSavedAnswers(version)) return version;
-  }
-  return ACTIVE_VERSION;
-}
-
-export function listDraftVersions(): KnownVersion[] {
-  return (["0.7", "0.6.1", "0.6"] as const).filter((v) => hasSavedAnswers(v));
 }
 
 export function normalizeLoadedAnswers(
@@ -85,4 +91,4 @@ export function emptyAnswersFor(questionIds: number[]): Answers {
   return next;
 }
 
-export { ACTIVE_VERSION, isKnownVersion, storageKey };
+export { ACTIVE_VERSION, storageKey };

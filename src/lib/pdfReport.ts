@@ -50,7 +50,6 @@ export function downloadSacafReport(data: SacafData, answers: Answers): void {
   const notApplicable = naItems(data.questions, answers);
   const scoredCount = numericAnswerCount(data.questions, answers);
   const categories = categoriesInOrder(data.questions);
-  const includeBenchmarks = showPeerBenchmarks(data.version);
   const priorities = selectPriorities(data, answers);
   const priorityPlanById = new Map(priorities.map((action) => [action.questionId, action.plan]));
   const date = new Date().toLocaleDateString(undefined, {
@@ -70,73 +69,7 @@ export function downloadSacafReport(data: SacafData, answers: Answers): void {
   doc.text(`Beta ${data.version}  ·  ${date}`, margin, 20);
 
   y = 38;
-  if (includeBenchmarks) {
-
-  doc.setTextColor(19, 32, 40);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(14);
-  doc.text("Peer benchmarks", margin, y);
-  y += 5;
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(9);
-  doc.setTextColor(92, 113, 124);
-  y = wrap(doc, BENCHMARK_SOURCE, margin, y, contentWidth, 4);
-  y += 3;
-
-  const colX = [
-    margin,
-    margin + 34,
-    margin + 54,
-    margin + 88,
-    margin + 124,
-    margin + 150,
-  ];
-  const headers = [
-    "Measure",
-    "Yours",
-    "Saudi Private Sector",
-    "Global Private Sector",
-    "vs SA",
-    "vs GL",
-  ];
-  doc.setFillColor(19, 40, 56);
-  doc.rect(margin, y, contentWidth, 9, "F");
-  doc.setTextColor(255, 255, 255);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(6.5);
-  headers.forEach((header, i) => {
-    const lines = doc.splitTextToSize(header, i === 2 || i === 3 ? 32 : 22) as string[];
-    doc.text(lines, colX[i] + 1, y + (lines.length > 1 ? 3.2 : 5.5));
-  });
-  y += 9;
-
-  for (const row of PEER_BENCHMARKS) {
-    const yours =
-      row.measure === "Overall"
-        ? overall
-        : tierAverage(row.measure, data.questions, answers);
-    const values = [
-      row.measure,
-      formatScore(yours),
-      row.saudi.toFixed(2),
-      row.global.toFixed(2),
-      deltaLabel(yours, row.saudi),
-      deltaLabel(yours, row.global),
-    ];
-    if (row.measure === "Overall") {
-      doc.setFillColor(236, 242, 247);
-      doc.rect(margin, y, contentWidth, 7, "F");
-      doc.setFont("helvetica", "bold");
-    } else {
-      doc.setFont("helvetica", "normal");
-    }
-    doc.setTextColor(19, 32, 40);
-    doc.setFontSize(8);
-    values.forEach((value, i) => doc.text(value, colX[i] + 1, y + 4.8));
-    y += 7;
-  }
-    y += 6;
-  } else {
+  if (showPeerBenchmarks(data.version)) {
     doc.setTextColor(19, 32, 40);
     doc.setFont("helvetica", "bold");
     doc.setFontSize(14);
@@ -145,14 +78,61 @@ export function downloadSacafReport(data: SacafData, answers: Answers): void {
     doc.setFont("helvetica", "normal");
     doc.setFontSize(9);
     doc.setTextColor(92, 113, 124);
-    y = wrap(
-      doc,
-      `Modeled Saudi/global peer benchmarks remain labeled Beta 0.6. A Beta ${data.version} comparison is omitted until affected questions are re-estimated from supporting evidence.`,
+    y = wrap(doc, BENCHMARK_SOURCE, margin, y, contentWidth, 4);
+    y += 3;
+
+    const colX = [
       margin,
-      y,
-      contentWidth,
-      4,
-    );
+      margin + 34,
+      margin + 54,
+      margin + 88,
+      margin + 124,
+      margin + 150,
+    ];
+    const headers = [
+      "Measure",
+      "Yours",
+      "Saudi Private Sector",
+      "Global Private Sector",
+      "vs SA",
+      "vs GL",
+    ];
+    doc.setFillColor(19, 40, 56);
+    doc.rect(margin, y, contentWidth, 9, "F");
+    doc.setTextColor(255, 255, 255);
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(6.5);
+    headers.forEach((header, i) => {
+      const lines = doc.splitTextToSize(header, i === 2 || i === 3 ? 32 : 22) as string[];
+      doc.text(lines, colX[i] + 1, y + (lines.length > 1 ? 3.2 : 5.5));
+    });
+    y += 9;
+
+    for (const row of PEER_BENCHMARKS) {
+      const yours =
+        row.measure === "Overall"
+          ? overall
+          : tierAverage(row.measure, data.questions, answers);
+      const values = [
+        row.measure,
+        formatScore(yours),
+        row.saudi.toFixed(2),
+        row.global.toFixed(2),
+        deltaLabel(yours, row.saudi),
+        deltaLabel(yours, row.global),
+      ];
+      if (row.measure === "Overall") {
+        doc.setFillColor(236, 242, 247);
+        doc.rect(margin, y, contentWidth, 7, "F");
+        doc.setFont("helvetica", "bold");
+      } else {
+        doc.setFont("helvetica", "normal");
+      }
+      doc.setTextColor(19, 32, 40);
+      doc.setFontSize(8);
+      values.forEach((value, i) => doc.text(value, colX[i] + 1, y + 4.8));
+      y += 7;
+    }
     y += 6;
   }
 

@@ -1,0 +1,1522 @@
+{
+  "version": "0.7",
+  "asOf": "2026-11-30",
+  "population": "Private-sector companies of all industries and sizes already using AI for business, including third-party software.",
+  "priorEdition": "Beta 0.6, 2026-11-27. Inputs for 22 controls are carried forward at full precision.",
+  "cohorts": {
+    "saudi": {
+      "label": "Modeled Saudi peer benchmark",
+      "completedAssessments": 0,
+      "scenarios": {
+        "base": {
+          "integratorShare": 0.3,
+          "coverageStep": 0,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "low": {
+          "integratorShare": 0.1,
+          "coverageStep": -1,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 0.5,
+          "trainingPackaged": 0.02,
+          "trainingIntegrator": 0.25
+        },
+        "high": {
+          "integratorShare": 0.55,
+          "coverageStep": 1,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 1.5,
+          "trainingPackaged": 0.1,
+          "trainingIntegrator": 0.75
+        },
+        "coverageLow": {
+          "integratorShare": 0.3,
+          "coverageStep": -1,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "coverageHigh": {
+          "integratorShare": 0.3,
+          "coverageStep": 1,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "mixLow": {
+          "integratorShare": 0.1,
+          "coverageStep": 0,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "mixHigh": {
+          "integratorShare": 0.55,
+          "coverageStep": 0,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "planningLow": {
+          "integratorShare": 0.3,
+          "coverageStep": 0,
+          "planningMultiplier": 0.5,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "planningHigh": {
+          "integratorShare": 0.3,
+          "coverageStep": 0,
+          "planningMultiplier": 1.5,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "verificationLow": {
+          "integratorShare": 0.3,
+          "coverageStep": 0,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 0.5,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "verificationHigh": {
+          "integratorShare": 0.3,
+          "coverageStep": 0,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 1.5,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "trainingLow": {
+          "integratorShare": 0.3,
+          "coverageStep": 0,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.02,
+          "trainingIntegrator": 0.25
+        },
+        "trainingHigh": {
+          "integratorShare": 0.3,
+          "coverageStep": 0,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.1,
+          "trainingIntegrator": 0.75
+        }
+      }
+    },
+    "global": {
+      "label": "Modeled global peer benchmark",
+      "completedAssessments": 0,
+      "scenarios": {
+        "base": {
+          "integratorShare": 0.25,
+          "coverageStep": 0,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "low": {
+          "integratorShare": 0.08,
+          "coverageStep": -1,
+          "planningMultiplier": 0.5,
+          "verificationMultiplier": 0.5,
+          "trainingPackaged": 0.02,
+          "trainingIntegrator": 0.25
+        },
+        "high": {
+          "integratorShare": 0.55,
+          "coverageStep": 1,
+          "planningMultiplier": 1.5,
+          "verificationMultiplier": 1.5,
+          "trainingPackaged": 0.1,
+          "trainingIntegrator": 0.75
+        },
+        "coverageLow": {
+          "integratorShare": 0.25,
+          "coverageStep": -1,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "coverageHigh": {
+          "integratorShare": 0.25,
+          "coverageStep": 1,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "mixLow": {
+          "integratorShare": 0.08,
+          "coverageStep": 0,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "mixHigh": {
+          "integratorShare": 0.55,
+          "coverageStep": 0,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "planningLow": {
+          "integratorShare": 0.25,
+          "coverageStep": 0,
+          "planningMultiplier": 0.5,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "planningHigh": {
+          "integratorShare": 0.25,
+          "coverageStep": 0,
+          "planningMultiplier": 1.5,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "verificationLow": {
+          "integratorShare": 0.25,
+          "coverageStep": 0,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 0.5,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "verificationHigh": {
+          "integratorShare": 0.25,
+          "coverageStep": 0,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 1.5,
+          "trainingPackaged": 0.05,
+          "trainingIntegrator": 0.5
+        },
+        "trainingLow": {
+          "integratorShare": 0.25,
+          "coverageStep": 0,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.02,
+          "trainingIntegrator": 0.25
+        },
+        "trainingHigh": {
+          "integratorShare": 0.25,
+          "coverageStep": 0,
+          "planningMultiplier": 1,
+          "verificationMultiplier": 1,
+          "trainingPackaged": 0.1,
+          "trainingIntegrator": 0.75
+        }
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": 1,
+      "tier": "Foundational",
+      "question": "Do you have a written \"Acceptable Use Policy\" specific for AI?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "Melbourne",
+          "PwC",
+          "OECD"
+        ],
+        "assumption": "Saudi workers report responsible-use policies and large firms report documented frameworks. Dedicated staff AI policies and verified rollout are less common across smaller firms.",
+        "packaged": 0.38,
+        "integrator": 0.68,
+        "planned": 0.35,
+        "verified": 0.25,
+        "radius": 0.35
+      },
+      "global": {
+        "basis": "Direct multinational",
+        "sources": [
+          "UKDSIT",
+          "Darktrace",
+          "OECD-SME",
+          "SA Index"
+        ],
+        "assumption": "UK AI users report 5% formal written policies across all sizes, versus 37% with a formal safe-use policy in a multinational security panel. A written policy may cover only part of the business.",
+        "packaged": 0.1,
+        "integrator": 0.4,
+        "planned": 0.3,
+        "verified": 0.22,
+        "radius": 0.25
+      }
+    },
+    {
+      "id": 2,
+      "tier": "Foundational",
+      "question": "Does your AI inventory record each tool’s name, business purpose, responsible team, and source?",
+      "revision": "Re-estimated",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "Cisco KSA 2025",
+          "OneTrust"
+        ],
+        "assumption": "Saudi shadow-AI detection and enterprise inventory surveys support partial registers. Source, purpose and owner fields across all tools are a stricter requirement. Informal purchases reduce coverage.",
+        "packaged": 0.25,
+        "integrator": 0.52,
+        "planned": 0.3,
+        "verified": 0.16,
+        "radius": 0.4
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "OneTrust",
+          "SA Index"
+        ],
+        "assumption": "31% of large firms report inventory management. The four required fields were not checked. Allow some partial registers at smaller firms and fewer verified entries than under 0.6.",
+        "packaged": 0.18,
+        "integrator": 0.42,
+        "planned": 0.27,
+        "verified": 0.17,
+        "radius": 0.35
+      }
+    },
+    {
+      "id": 3,
+      "tier": "Foundational",
+      "question": "Is there a designated person or role for approving new AI tools?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "PwC"
+        ],
+        "assumption": "Saudi respondents report leadership accountability and cross-functional boards. I assume fewer businesses assign a specific approver for new tools, especially when staff can self-enrol.",
+        "packaged": 0.49,
+        "integrator": 0.72,
+        "planned": 0.27,
+        "verified": 0.25,
+        "radius": 0.35
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "OneTrust",
+          "Wavestone"
+        ],
+        "assumption": "45% of OneTrust respondents who experienced an incident added a review/approval process. An owner can approve purchases informally. A designated AI approver for all purchases requires more.",
+        "packaged": 0.43,
+        "integrator": 0.63,
+        "planned": 0.23,
+        "verified": 0.24,
+        "radius": 0.4
+      }
+    },
+    {
+      "id": 4,
+      "tier": "Foundational",
+      "question": "Have you listed out what a malicious user could do with your AI tools?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "OneTrust"
+        ],
+        "assumption": "The 37% reporting AI risk classification is a broader comparator. Documenting specific malicious uses requires a further step.",
+        "packaged": 0.16,
+        "integrator": 0.41,
+        "planned": 0.25,
+        "verified": 0.17,
+        "radius": 0.35
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "OneTrust"
+        ],
+        "assumption": "37% of large firms classify AI risks. Tool-specific, written malicious-use scenarios are a narrower practice.",
+        "packaged": 0.1,
+        "integrator": 0.35,
+        "planned": 0.22,
+        "verified": 0.15,
+        "radius": 0.4
+      }
+    },
+    {
+      "id": 5,
+      "tier": "Foundational",
+      "question": "Do you enforce rules on which AI tools staff may use with confidential information?",
+      "revision": "Re-estimated",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "Proofpoint",
+          "Cisco KSA 2025",
+          "Netskope"
+        ],
+        "assumption": "55% of large-company Saudi CISOs report restricting public GenAI. The question asks about confidential data specifically. Model fewer operating controls across all firm sizes and channels.",
+        "packaged": 0.25,
+        "integrator": 0.45,
+        "planned": 0.23,
+        "verified": 0.18,
+        "radius": 0.45
+      },
+      "global": {
+        "basis": "Direct multinational",
+        "sources": [
+          "Netskope",
+          "Proofpoint",
+          "OECD-SME"
+        ],
+        "assumption": "47% of monitored security customers used DLP on GenAI access. Broad tool restrictions are more common. Scale down for small firms and unmanaged channels. Written guidance alone earns no operating credit.",
+        "packaged": 0.27,
+        "integrator": 0.49,
+        "planned": 0.24,
+        "verified": 0.18,
+        "radius": 0.4
+      }
+    },
+    {
+      "id": 6,
+      "tier": "Foundational",
+      "question": "Do you minimize data collection (e.g., chatbots only ask for needed info)?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Model judgment",
+        "sources": [],
+        "assumption": "Structured business forms constrain some inputs. Free-text prompts make consistent minimum-data collection harder to demonstrate.",
+        "packaged": 0.42,
+        "integrator": 0.61,
+        "planned": 0.21,
+        "verified": 0.22,
+        "radius": 0.6
+      },
+      "global": {
+        "basis": "Model judgment",
+        "sources": [],
+        "assumption": "Fixed fields can prevent overcollection. Free-text chat and employee uploads make consistent minimization harder to demonstrate.",
+        "packaged": 0.37,
+        "integrator": 0.56,
+        "planned": 0.2,
+        "verified": 0.21,
+        "radius": 0.6
+      }
+    },
+    {
+      "id": 7,
+      "tier": "Foundational",
+      "question": "Is all data encrypted in transit (during transfer) and at rest (when stored)?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "Thales"
+        ],
+        "assumption": "Contracted platforms commonly protect some data. Exports, logs and copies reduce verified coverage. In Thales’ global survey, 8% encrypted at least 80% of cloud data.",
+        "packaged": 0.73,
+        "integrator": 0.86,
+        "planned": 0.3,
+        "verified": 0.08,
+        "radius": 0.35
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "Thales"
+        ],
+        "assumption": "Hosted AI can inherit encryption. Logs, exports and stored copies make full coverage harder. Only 8% of surveyed enterprises encrypted at least 80% of their cloud data.",
+        "packaged": 0.75,
+        "integrator": 0.83,
+        "planned": 0.23,
+        "verified": 0.08,
+        "radius": 0.4
+      }
+    },
+    {
+      "id": 8,
+      "tier": "Foundational",
+      "question": "Do you prevent the use of real customer data for software testing or to train AI models?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "PwC"
+        ],
+        "assumption": "Synthetic data use by 53% of Saudi executive respondents supports partial substitution. An enforced prohibition must cover testing and training.",
+        "packaged": 0.32,
+        "integrator": 0.52,
+        "planned": 0.28,
+        "verified": 0.17,
+        "radius": 0.35
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "JumpCloud",
+          "A&M India"
+        ],
+        "assumption": "25% restrict sensitive uploads and 26% of Indian enterprise respondents integrated masking and PII scanning. Either can coexist with real records in testing or training.",
+        "packaged": 0.27,
+        "integrator": 0.5,
+        "planned": 0.22,
+        "verified": 0.19,
+        "radius": 0.4
+      }
+    },
+    {
+      "id": 9,
+      "tier": "Foundational",
+      "question": "Have you performed a gap analysis to see where your AI practices fall short of your data privacy law requirements?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "PwC",
+          "OECD"
+        ],
+        "assumption": "Formal regulatory engagement and research on legal issues are broader practices. I assume a smaller share completes an AI-specific gap analysis.",
+        "packaged": 0.22,
+        "integrator": 0.53,
+        "planned": 0.3,
+        "verified": 0.2,
+        "radius": 0.35
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "OECD-SME",
+          "A&M India"
+        ],
+        "assumption": "35.6% of GenAI-using SMEs researched legal, copyright or regulatory issues. A completed privacy gap assessment requires a comparison of actual practices against obligations.",
+        "packaged": 0.15,
+        "integrator": 0.42,
+        "planned": 0.25,
+        "verified": 0.2,
+        "radius": 0.4
+      }
+    },
+    {
+      "id": 10,
+      "tier": "Foundational",
+      "question": "For models trained or fine-tuned for your organization, do you verify the source and integrity of the training data?",
+      "revision": "Re-estimated",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "Cisco",
+          "Informa"
+        ],
+        "assumption": "Only firms that commission or perform their own training are scored. Saudi enterprise respondents report lineage limitations. Knowing origin and checking integrity together is harder, especially with a supplier.",
+        "packaged": 0.22,
+        "integrator": 0.42,
+        "planned": 0.22,
+        "verified": 0.12,
+        "radius": 0.5
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "Informa",
+          "A&M India"
+        ],
+        "assumption": "Among applicable firms, allow partial provenance or integrity checks. 22% of surveyed practitioners did not know data origins and 23% reported signing datasets. Their joint coverage is unknown.",
+        "packaged": 0.22,
+        "integrator": 0.42,
+        "planned": 0.22,
+        "verified": 0.12,
+        "radius": 0.5
+      }
+    },
+    {
+      "id": 11,
+      "tier": "Foundational",
+      "question": "Do you restrict access to raw data to only those who need it and instead provide analysts with aggregated or summarized data?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "PwC"
+        ],
+        "assumption": "Role-based data access supports the first part. Providing analysts with aggregate or summarized substitutes requires additional implementation.",
+        "packaged": 0.33,
+        "integrator": 0.62,
+        "planned": 0.22,
+        "verified": 0.18,
+        "radius": 0.35
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "Darktrace",
+          "JumpCloud"
+        ],
+        "assumption": "AI role-based access is measured. Replacing analysts’ routine raw-data access with aggregated views is a separate implementation assumption.",
+        "packaged": 0.27,
+        "integrator": 0.52,
+        "planned": 0.2,
+        "verified": 0.17,
+        "radius": 0.4
+      }
+    },
+    {
+      "id": 12,
+      "tier": "Operational",
+      "question": "Do you run security checks before releasing an AI system or making a major change?",
+      "revision": "Re-estimated",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "WEF MENA",
+          "PwC"
+        ],
+        "assumption": "69% of MENA leaders report at least one predeployment review. Saudi frameworks are adjacent evidence. Discount for smaller buyers and unreviewed tool rollouts or major changes.",
+        "packaged": 0.36,
+        "integrator": 0.58,
+        "planned": 0.28,
+        "verified": 0.16,
+        "radius": 0.45
+      },
+      "global": {
+        "basis": "Direct multinational",
+        "sources": [
+          "WEF",
+          "A&M India"
+        ],
+        "assumption": "40% of WEF respondents review periodically and 24% once. Buyers can check SaaS rollouts. Assume less repeat coverage at small firms and unverified coverage of major changes.",
+        "packaged": 0.32,
+        "integrator": 0.57,
+        "planned": 0.26,
+        "verified": 0.16,
+        "radius": 0.35
+      }
+    },
+    {
+      "id": 13,
+      "tier": "Operational",
+      "question": "Are models built with secure coding like input validation (checking user data)?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Model judgment",
+        "sources": [],
+        "assumption": "Integrators can validate inputs in their own applications. Buyers of hosted tools need assurance about the relevant supplier development controls.",
+        "packaged": 0.24,
+        "integrator": 0.67,
+        "planned": 0.22,
+        "verified": 0.22,
+        "radius": 0.6
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "CSI",
+          "A&M India"
+        ],
+        "assumption": "Runtime input validation is reported in GenAI applications. Secure coding across model development and proof of suppliers’ practices are inferred.",
+        "packaged": 0.27,
+        "integrator": 0.61,
+        "planned": 0.2,
+        "verified": 0.22,
+        "radius": 0.4
+      }
+    },
+    {
+      "id": 14,
+      "tier": "Operational",
+      "question": "Do you check AI models and data sources created by third parties for security risks?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "OneTrust",
+          "IBM"
+        ],
+        "assumption": "OneTrust reports 30% performing third-party AI reviews. Review of training data sources and continuing oversight cover fewer suppliers.",
+        "packaged": 0.2,
+        "integrator": 0.47,
+        "planned": 0.3,
+        "verified": 0.17,
+        "radius": 0.35
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "OneTrust",
+          "JumpCloud",
+          "A&M India"
+        ],
+        "assumption": "30–31% perform AI vendor reviews in two enterprise studies. A general provider review may omit the specific models and datasets used.",
+        "packaged": 0.16,
+        "integrator": 0.42,
+        "planned": 0.25,
+        "verified": 0.16,
+        "radius": 0.4
+      }
+    },
+    {
+      "id": 15,
+      "tier": "Operational",
+      "question": "Do you limit what your AI can disclose or do if it follows untrusted instructions in a message, document, or website?",
+      "revision": "Re-estimated",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "NeuralTrust",
+          "Microsoft"
+        ],
+        "assumption": "Use the same operating assumptions as global peers. Filtering at one entry point is weaker than containing disclosures and actions when untrusted instructions are followed. Saudi-specific implementation is unmeasured.",
+        "packaged": 0.16,
+        "integrator": 0.33,
+        "planned": 0.2,
+        "verified": 0.12,
+        "radius": 0.5
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "NeuralTrust",
+          "Microsoft"
+        ],
+        "assumption": "27% of enterprise agent respondents reported injection filtering. The combined effect on disclosure and actions after a hostile instruction was followed was unmeasured. Require tenant or workflow evidence for verification.",
+        "packaged": 0.16,
+        "integrator": 0.33,
+        "planned": 0.2,
+        "verified": 0.12,
+        "radius": 0.5
+      }
+    },
+    {
+      "id": 16,
+      "tier": "Operational",
+      "question": "Do you use role-based access (e.g. only authorized staff can change settings in the AI)?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Direct Saudi",
+        "sources": [
+          "PwC"
+        ],
+        "assumption": "64% of the Saudi executive sample reported role-based access to data and AI to a large or very large extent. Partial coverage qualifies for 2. Company-wide verification is modeled.",
+        "packaged": 0.6,
+        "integrator": 0.77,
+        "planned": 0.28,
+        "verified": 0.3,
+        "radius": 0.2
+      },
+      "global": {
+        "basis": "Direct multinational",
+        "sources": [
+          "Darktrace",
+          "JumpCloud"
+        ],
+        "assumption": "60% of Darktrace respondents and 45% of JumpCloud respondents reported AI access controls tied to roles. Informal accounts and unverified tools limit company-wide coverage.",
+        "packaged": 0.42,
+        "integrator": 0.67,
+        "planned": 0.23,
+        "verified": 0.25,
+        "radius": 0.25
+      }
+    },
+    {
+      "id": 17,
+      "tier": "Operational",
+      "question": "Are APIs and other system integrations secured with authentication (verifying identity)?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "Traceable"
+        ],
+        "assumption": "52% of enterprise respondents used basic authentication for APIs and others used different methods. Managed endpoints make partial authentication plausible, with coverage gaps across integrations.",
+        "packaged": 0.65,
+        "integrator": 0.83,
+        "planned": 0.18,
+        "verified": 0.25,
+        "radius": 0.35
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "Gravitee-Dec"
+        ],
+        "assumption": "7.1% reported no authentication for upstream agent-to-tool connections. Managed authentication often supports partial credit, while other integrations may have different coverage.",
+        "packaged": 0.66,
+        "integrator": 0.82,
+        "planned": 0.15,
+        "verified": 0.25,
+        "radius": 0.4
+      }
+    },
+    {
+      "id": 18,
+      "tier": "Operational",
+      "question": "Have you sandboxed the AI environments (isolated spaces) to prevent spread if hacked?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "PwC"
+        ],
+        "assumption": "38% of Saudi executive respondents reported dedicated experimentation infrastructure. A development sandbox only counts for this purpose if it provides security isolation.",
+        "packaged": 0.28,
+        "integrator": 0.55,
+        "planned": 0.24,
+        "verified": 0.17,
+        "radius": 0.35
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "A&M India"
+        ],
+        "assumption": "52% reported secured development environments with access controls in India. That does not establish containment of a compromised production AI system.",
+        "packaged": 0.23,
+        "integrator": 0.47,
+        "planned": 0.2,
+        "verified": 0.19,
+        "radius": 0.4
+      }
+    },
+    {
+      "id": 19,
+      "tier": "Operational",
+      "question": "Do you have controls to prevent unauthorized changes to your AI model and its code after its deployed?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Model judgment",
+        "sources": [],
+        "assumption": "Some deployments inherit platform permissions or change approvals. The customer has to establish coverage for deployed models, code and privileged changes.",
+        "packaged": 0.31,
+        "integrator": 0.59,
+        "planned": 0.2,
+        "verified": 0.25,
+        "radius": 0.6
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "A&M India"
+        ],
+        "assumption": "60% of Indian enterprise respondents lacked formal model-integrity assurance. Deployed code permissions can still provide partial protection against changes.",
+        "packaged": 0.28,
+        "integrator": 0.53,
+        "planned": 0.2,
+        "verified": 0.2,
+        "radius": 0.4
+      }
+    },
+    {
+      "id": 20,
+      "tier": "Operational",
+      "question": "Have you implemented specific safety rules to control your AI's behavior (e.g. making it refuse to generate harmful content or answer off-topic questions)?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Model judgment",
+        "sources": [
+          "Microsoft"
+        ],
+        "assumption": "Hosted filters make basic safety rules plausible. Rules for the company’s own use case, such as off-topic requests, require configuration or review.",
+        "packaged": 0.43,
+        "integrator": 0.58,
+        "planned": 0.22,
+        "verified": 0.15,
+        "radius": 0.6
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "CSI",
+          "Microsoft"
+        ],
+        "assumption": "Runtime policy enforcement and hosted content safeguards support partial coverage. Restrictions tailored to the firm’s use case require additional work.",
+        "packaged": 0.41,
+        "integrator": 0.52,
+        "planned": 0.21,
+        "verified": 0.14,
+        "radius": 0.4
+      }
+    },
+    {
+      "id": 21,
+      "tier": "Operational",
+      "question": "Do you restrict the tools and permissions your AI has (e.g. ensuring a chatbot cannot access internal databases or send emails on its own)?",
+      "revision": "Guidance revised",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "PwC",
+          "JumpCloud Q4"
+        ],
+        "assumption": "64% in the Saudi enterprise panel report role-based access to AI and data. Human sign-off on external actions is a separate safeguard. A verified read-only tool can meet the requirement.",
+        "packaged": 0.29,
+        "integrator": 0.43,
+        "planned": 0.2,
+        "verified": 0.15,
+        "radius": 0.45
+      },
+      "global": {
+        "basis": "Direct multinational",
+        "sources": [
+          "JumpCloud Q4",
+          "Gravitee-Oct"
+        ],
+        "assumption": "18% reported prior approval of high-risk actions, 36% could demonstrate least privilege. Their overlap is unknown. Restricted read-only deployments and partial controls can also score.",
+        "packaged": 0.28,
+        "integrator": 0.43,
+        "planned": 0.18,
+        "verified": 0.15,
+        "radius": 0.35
+      }
+    },
+    {
+      "id": 22,
+      "tier": "Operational",
+      "question": "Do you have a system to monitor your AI's performance and behavior in production to ensure it is still operating as intended (e.g. goal drift)?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "OneTrust"
+        ],
+        "assumption": "30% of large enterprises reported post-deployment monitoring. Goal drift detection requires a more specific monitoring capability.",
+        "packaged": 0.16,
+        "integrator": 0.49,
+        "planned": 0.25,
+        "verified": 0.17,
+        "radius": 0.35
+      },
+      "global": {
+        "basis": "Direct multinational",
+        "sources": [
+          "Darktrace",
+          "OneTrust"
+        ],
+        "assumption": "42% report model monitoring or drift detection in a security panel. Ordinary software buyers often lack business-specific monitoring of outputs over time.",
+        "packaged": 0.11,
+        "integrator": 0.44,
+        "planned": 0.23,
+        "verified": 0.2,
+        "radius": 0.25
+      }
+    },
+    {
+      "id": 23,
+      "tier": "Operational",
+      "question": "When someone challenges an AI-assisted decision, can your team explain what happened using evidence from that case?",
+      "revision": "Re-estimated",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "Sumsub",
+          "OneTrust"
+        ],
+        "assumption": "Transfer decision reconstruction and audit-trail evidence from other markets. Use the global operating shares with wider uncertainty. Evidence for a particular decision takes more than a generic explanation.",
+        "packaged": 0.17,
+        "integrator": 0.38,
+        "planned": 0.18,
+        "verified": 0.13,
+        "radius": 0.5
+      },
+      "global": {
+        "basis": "Direct multinational",
+        "sources": [
+          "Sumsub",
+          "OneTrust"
+        ],
+        "assumption": "50% in the APAC panel say they can reconstruct a decision and 28% in a large-company panel report governance evidence or trails. Allow partial case histories with fewer verified examples across smaller firms.",
+        "packaged": 0.17,
+        "integrator": 0.38,
+        "planned": 0.18,
+        "verified": 0.13,
+        "radius": 0.4
+      }
+    },
+    {
+      "id": 24,
+      "tier": "Advanced",
+      "question": "Do you monitor AI in real-time (e.g., logs for suspicious prompts) with automated alerts?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "NeuralTrust"
+        ],
+        "assumption": "42% reported agent activity monitoring. Suspicious-prompt detection with automated notifications requires more than retaining logs.",
+        "packaged": 0.1,
+        "integrator": 0.35,
+        "planned": 0.2,
+        "verified": 0.15,
+        "radius": 0.35
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "Wavestone",
+          "JumpCloud"
+        ],
+        "assumption": "Wavestone found 88% collect logs, while 8% feed AI logs into security operations monitoring. Logging does not establish a live alert for suspicious AI activity.",
+        "packaged": 0.075,
+        "integrator": 0.32,
+        "planned": 0.17,
+        "verified": 0.14,
+        "radius": 0.4
+      }
+    },
+    {
+      "id": 25,
+      "tier": "Advanced",
+      "question": "Do you have a documented plan to respond to AI-specific incidents, such as model hijacking, data poisoning, or the generation of harmful content?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "OneTrust"
+        ],
+        "assumption": "34% reported AI incident management. Fewer are assumed to have a documented plan covering AI-specific events such as poisoning or harmful output.",
+        "packaged": 0.14,
+        "integrator": 0.35,
+        "planned": 0.28,
+        "verified": 0.2,
+        "radius": 0.35
+      },
+      "global": {
+        "basis": "Direct multinational",
+        "sources": [
+          "JumpCloud",
+          "Wavestone",
+          "A&M India"
+        ],
+        "assumption": "28% had AI-specific incident playbooks in JumpCloud, versus 13% in Wavestone’s large-client assessment. Supplier and generic incident contacts rarely cover all AI-specific scenarios.",
+        "packaged": 0.1,
+        "integrator": 0.3,
+        "planned": 0.24,
+        "verified": 0.18,
+        "radius": 0.25
+      }
+    },
+    {
+      "id": 26,
+      "tier": "Advanced",
+      "question": "Have security specialists tested your highest-risk AI workflows against realistic misuse?",
+      "revision": "Re-estimated",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "Cisco KSA 2025",
+          "NeuralTrust",
+          "OECD HAIP"
+        ],
+        "assumption": "21% of the Saudi security panel reported fully automating AI red teaming. Automation alone does not prove specialist review of the firm's highest-risk workflow. Credit scoped supplier work when evidenced.",
+        "packaged": 0.07,
+        "integrator": 0.25,
+        "planned": 0.15,
+        "verified": 0.11,
+        "radius": 0.5
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "OECD HAIP",
+          "NeuralTrust",
+          "Wavestone"
+        ],
+        "assumption": "17 of 31 advanced-AI volunteers report internal red teams and nine third-party teams. The agent panel reports 19% red teaming. Very few packaged-only buyers are assumed to commission scoped workflow tests.",
+        "packaged": 0.06,
+        "integrator": 0.23,
+        "planned": 0.14,
+        "verified": 0.11,
+        "radius": 0.45
+      }
+    },
+    {
+      "id": 27,
+      "tier": "Advanced",
+      "question": "Do you have a final check to scan the AI's responses for harmful content or accidental data leaks before they are shown to the user?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "NeuralTrust",
+          "Microsoft"
+        ],
+        "assumption": "Built-in filters can screen harmful output. Enterprise DLP adoption provides a second proxy. Coverage of customer-specific data leaks varies.",
+        "packaged": 0.34,
+        "integrator": 0.54,
+        "planned": 0.21,
+        "verified": 0.13,
+        "radius": 0.35
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "CSI",
+          "Darktrace",
+          "Microsoft"
+        ],
+        "assumption": "Bundled input/output controls and hosted filtering support partial implementation. Company-specific confidential information needs a final check before delivery.",
+        "packaged": 0.33,
+        "integrator": 0.53,
+        "planned": 0.18,
+        "verified": 0.13,
+        "radius": 0.4
+      }
+    },
+    {
+      "id": 28,
+      "tier": "Advanced",
+      "question": "Do you have a content moderation system that scans user inputs for harmful language and malicious code?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Proxy",
+        "sources": [
+          "NeuralTrust",
+          "Microsoft"
+        ],
+        "assumption": "Prompt filters and moderation cover some incoming content. Scanning for malicious code across all relevant channels requires additional controls.",
+        "packaged": 0.25,
+        "integrator": 0.43,
+        "planned": 0.18,
+        "verified": 0.14,
+        "radius": 0.35
+      },
+      "global": {
+        "basis": "Proxy",
+        "sources": [
+          "CSI",
+          "Darktrace",
+          "Microsoft"
+        ],
+        "assumption": "Some providers filter harmful input. Scanning for malicious code across every input channel is a narrower capability.",
+        "packaged": 0.24,
+        "integrator": 0.43,
+        "planned": 0.18,
+        "verified": 0.14,
+        "radius": 0.4
+      }
+    },
+    {
+      "id": 29,
+      "tier": "Advanced",
+      "question": "Do you test if your AI's safety rules can be bypassed with prompts written in other languages?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Model judgment",
+        "sources": [],
+        "assumption": "Arabic and English usage creates a reason to test across languages. Routine bilingual functional testing only earns credit when it also tests safety-rule evasion.",
+        "packaged": 0.035,
+        "integrator": 0.18,
+        "planned": 0.09,
+        "verified": 0.1,
+        "radius": 0.6
+      },
+      "global": {
+        "basis": "Model judgment",
+        "sources": [],
+        "assumption": "Ordinary language-quality checks earn no adversarial-testing credit. The model counts deliberate attempts to verify safeguards in a second language.",
+        "packaged": 0.024,
+        "integrator": 0.13,
+        "planned": 0.08,
+        "verified": 0.1,
+        "radius": 0.6
+      }
+    },
+    {
+      "id": 30,
+      "tier": "Advanced",
+      "question": "Do you document the key components of your AI systems (e.g. AI Bill of Materials), such as the specific foundation model and the major datasets used for training?",
+      "revision": "Carried forward",
+      "saudi": {
+        "basis": "Model judgment",
+        "sources": [],
+        "assumption": "Teams may know the model name but lack a maintained component and dataset record. A supplier’s undisclosed training data limits what a buyer can verify.",
+        "packaged": 0.065,
+        "integrator": 0.28,
+        "planned": 0.16,
+        "verified": 0.16,
+        "radius": 0.6
+      },
+      "global": {
+        "basis": "Model judgment",
+        "sources": [],
+        "assumption": "Knowing a commercial product name is common. Records connecting the actual foundation model to major training datasets require supplier transparency or internal engineering documentation.",
+        "packaged": 0.045,
+        "integrator": 0.23,
+        "planned": 0.14,
+        "verified": 0.16,
+        "radius": 0.6
+      }
+    }
+  ],
+  "sources": [
+    {
+      "id": "GASTAT",
+      "title": "Saudi Establishments ICT Access and Usage Statistics 2025",
+      "url": "https://www.arabnews.com/business/saudi-ai-adoption-among-businesses-rises-to-33-in-2025-gastat-2647105",
+      "methods": "https://stats.gov.sa/en/w/methodology-and-quality-report-for-ict-access-and-usage-statistics-for-establishments-2025",
+      "fieldwork": "2025 reference year. Released 14 Jun 2026. Field dates not stated in the release.",
+      "population": "Sample of Saudi establishments by economic activity. Achieved sample size not stated in the release.",
+      "scope": "Saudi Arabia",
+      "finding": "AI use was 33.1% overall, 61.1% in information and communication, and 52.9% in finance and insurance. Used for population context only."
+    },
+    {
+      "id": "PwC",
+      "title": "Saudi Arabia’s AI maturity is rising, AI Performance Study",
+      "url": "https://www.pwc.com/m1/en/publications/2026/docs/saudi-arabia-ai-maturity-value.pdf",
+      "methods": "https://www.pwc.com/m1/en/publications/saudi-arabia-ai-maturity-value-ar.html",
+      "fieldwork": "Oct–Nov 2025",
+      "population": "35 Saudi respondents, 1,217 globally. Director level and above, revenue above US$100m, mainly listed companies.",
+      "scope": "Saudi Arabia",
+      "finding": "64% reported role-based data and AI access to a large or very large extent. 62% reported documented responsible-AI frameworks, 69% a formal regulatory process, 53% substantial synthetic data use and 38% dedicated experimentation infrastructure. English and Arabic editions cover one study."
+    },
+    {
+      "id": "Melbourne",
+      "title": "University of Melbourne and KPMG, Trust, attitudes and use of AI",
+      "url": "https://mbs.edu/-/media/PDF/Research/Trust-attitudes-and-use-of-AI_Country-Insights-Report.pdf?rev=0b263edf2ba04bb68646d440301e916d",
+      "methods": "https://kpmg.com/sa/en/insights/ai-and-technology/trust-attitudes-and-use-of-artificial-intelligence.html",
+      "fieldwork": "Nov 2024–mid-Jan 2025",
+      "population": "48,340 adults in 47 countries, 1,001–1,098 per country. The Saudi employee subset is smaller. Its n is not printed with the workplace indicator.",
+      "scope": "Saudi Arabia",
+      "finding": "73% of Saudi employees reported policies and practices governing responsible use. 47% reported using AI in ways that contravened policies or guidelines. Respondents are people, so an employee percentage does not directly count companies."
+    },
+    {
+      "id": "STL",
+      "title": "STL Partners, Cybersecurity needs of Saudi SMBs",
+      "url": "https://stlpartners.com/research/cybersecurity-what-do-small-and-medium-businesses-in-saudi-arabia-need/",
+      "methods": "",
+      "fieldwork": "Published Mar 2025. Saudi field dates not disclosed on report page.",
+      "population": "104 Saudi small and medium businesses.",
+      "scope": "Saudi Arabia",
+      "finding": "Recruitment identified small businesses that did not actively manage cybersecurity. Used as context for the firm-size bias in enterprise studies. This survey does not size the AI-using subgroup."
+    },
+    {
+      "id": "OECD",
+      "title": "Generative AI and the SME Workforce",
+      "url": "https://www.oecd.org/en/publications/generative-ai-and-the-sme-workforce_2d08b99d-en/full-report/component-6.html",
+      "methods": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/generative-ai-and-the-sme-workforce_83bafdfb/2d08b99d-en.pdf",
+      "fieldwork": "14 Oct–6 Dec 2024",
+      "population": "5,232 businesses with up to 249 employees in seven OECD countries, including one-person businesses. Relevant percentages apply to GenAI users. No Saudi firms.",
+      "scope": "Saudi Arabia",
+      "finding": "28.6% of GenAI-using SMEs had staff guidelines. 35.6% researched legal, copyright or regulatory issues. This is a size comparator for ordinary adopters."
+    },
+    {
+      "id": "Cisco",
+      "title": "Cisco AI Readiness Index, Saudi Arabia, 2024",
+      "url": "https://www.cisco.com/c/dam/m/en_us/solutions/ai/readiness-index/2024-m11/documents/cisco-ai-readiness-index-ksa.pdf",
+      "methods": "https://www.cisco.com/c/dam/m/en_us/solutions/ai/readiness-index/2024-m11/documents/cisco-ai-readiness-index.pdf",
+      "fieldwork": "Aug–Sep 2024, per the global technical report",
+      "population": "7,985 senior business leaders globally at firms with at least 500 employees. Saudi n not stated in the country report.",
+      "scope": "Saudi Arabia",
+      "finding": "75% of Saudi respondents reported shortcomings or inconsistency in AI data cleaning and preprocessing. This measures general data hygiene. Targeted screening for malicious training data is a narrower practice."
+    },
+    {
+      "id": "OneTrust",
+      "title": "OneTrust and Sapio Research, 2026 AI-Ready Governance Survey",
+      "url": "https://www.onetrust.com/content/dam/onetrust/brand/content/asset/report/ot-aig-survey-report/ot-aig-survey-report.pdf",
+      "methods": "https://www.onetrust.com/resources/onetrust-2026-ai-ready-governance-report/",
+      "fieldwork": "Jun–Jul 2026",
+      "population": "1,200 senior decision-makers in eight countries, all at firms with revenue of at least US$100m. No Saudi respondents.",
+      "scope": "Both cohorts",
+      "finding": "Among enterprise leaders, 31% report AI inventory/asset management, 28% governance evidence or audit trails, and 30% postdeployment monitoring. The inventory fields and completeness were not audited."
+    },
+    {
+      "id": "NeuralTrust",
+      "title": "The State of AI Agent Security 2026",
+      "url": "https://a.storyblok.com/f/322249/x/8af0a54178/the-state-of-ai-agent-security-2026.pdf",
+      "methods": "",
+      "fieldwork": "Aug–Sep 2025",
+      "population": "Global CISOs, data and security leaders at large enterprises. Item charts give n=164. Methodology describes 160+ and 3% Middle East/Africa. No Saudi breakdown.",
+      "scope": "Both cohorts",
+      "finding": "Agent activity monitoring 42%, RBAC 38%, DLP 31%, prompt-injection filtering 27%, adversarial testing 19%, supply-chain protection 16%. This is a specialist enterprise sample."
+    },
+    {
+      "id": "IBM",
+      "title": "IBM and Censuswide, EMEA AI governance study",
+      "url": "https://newsroom.ibm.com/2026-10-14-ibm-study-eight-in-ten-emea-enterprises-escalate-ai-incidents-to-board-or-c-suite-as-ai-agents-test-governance",
+      "methods": "",
+      "fieldwork": "14–24 Sep 2026",
+      "population": "3,221 executives across eight markets including Saudi Arabia and UAE. Firms had at least 1,000 staff. The cited vendor-risk findings are pooled across markets.",
+      "scope": "Saudi Arabia",
+      "finding": "54% reported gaps or limits in supply-chain AI governance. 21% continuously monitored third-party AI risk. These pooled responses inform Q14."
+    },
+    {
+      "id": "Thales",
+      "title": "Thales and 451 Research, 2025 Cloud Security Study",
+      "url": "https://cpl.thalesgroup.com/sites/default/files/content/cloud-security/2025/2025-thales-cloud-security-study.pdf",
+      "methods": "https://cpl.thalesgroup.com/blog/data-security/cloud-security-study-2025-key-insights",
+      "fieldwork": "2025 edition. Fieldwork dates not specified in the cited methodology.",
+      "population": "3,163 security and IT respondents in 20 countries, including 53 in Saudi Arabia. Global results are used. Enterprise revenue screening applied.",
+      "scope": "Both cohorts",
+      "finding": "8% encrypted at least 80% of cloud data. This is an adjacent measure of encryption coverage, with a different denominator from Q7."
+    },
+    {
+      "id": "Traceable",
+      "title": "Traceable and Ponemon Institute, 2025 Global State of API Security",
+      "url": "https://www.traceable.ai/wp-content/uploads/2024/10/2025-Global-State-of-API-Security.pdf?trk=article-ssr-frontend-pulse_little-text-block",
+      "methods": "https://www.traceable.ai/2025-state-of-api-security",
+      "fieldwork": "2025 edition. Field dates not disclosed in the report.",
+      "population": "1,548 respondents in about 100 countries. Organizations had at least 1,000 employees. No Saudi-specific rate used.",
+      "scope": "Saudi Arabia",
+      "finding": "52% reported basic authentication among their API-security methods. Other methods include tokens and OpenID Connect. OAuth and other method categories may overlap."
+    },
+    {
+      "id": "Microsoft",
+      "title": "Microsoft Foundry default safety policies",
+      "url": "https://learn.microsoft.com/en-us/azure/foundry/guardrails/default-safety-policies",
+      "methods": "",
+      "fieldwork": "Documentation accessed 27 Nov 2026",
+      "population": "Product documentation, no survey population.",
+      "scope": "Both cohorts",
+      "finding": "Core-harm content filters evaluate user prompts and model outputs. This establishes that the capability can be inherited. The customer deployment, coverage and verification rates are model assumptions."
+    },
+    {
+      "id": "UKDSIT",
+      "title": "UK Department for Science, Innovation and Technology / Ipsos. UK Business Data Survey 2026",
+      "url": "https://www.gov.uk/government/statistics/uk-business-data-survey-2026/uk-business-data-survey-2026",
+      "methods": "",
+      "fieldwork": "Oct 2025 – Jan 2026",
+      "population": "4,450 UK businesses, including 1,870 AI users in the policy item. Includes sole traders.",
+      "scope": "Global",
+      "finding": "5% of AI users had a formal written policy, 12% informal guidance. By size, written policies ranged from 3% of sole traders to 56% of large firms. Formal written policies were reported by 20% in finance/insurance and 2% in wholesale/retail/vehicle repairs."
+    },
+    {
+      "id": "OECD-SME",
+      "title": "OECD / Ipsos. Generative AI and the SME Workforce",
+      "url": "https://www.oecd.org/en/publications/generative-ai-and-the-sme-workforce_2d08b99d-en/full-report/component-6.html",
+      "methods": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/11/generative-ai-and-the-sme-workforce_83bafdfb/2d08b99d-en.pdf",
+      "fieldwork": "14 Oct – 6 Dec 2024",
+      "population": "5,232 SMEs across seven countries. Stratified telephone sample, including one-person businesses. GenAI-user estimates refer to the eligible subset.",
+      "scope": "Global",
+      "finding": "28.6% of GenAI users reported staff guidelines. 35.6% had researched copyright, legal or regulatory issues. Broad guidance and legal research are wider than the corresponding SACAF control."
+    },
+    {
+      "id": "OECD-D4SME",
+      "title": "OECD. Empowering SMEs in the age of AI",
+      "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2026/04/empowering-smes-in-the-age-of-ai_7f58652c/bf5a9816-en.pdf",
+      "methods": "",
+      "fieldwork": "Q4 2025 – Q1 2026",
+      "population": "2,018 platform-recruited SMEs in 12 OECD countries. 74% micro or self-employed. Country averages, non-random sample. Japan contributed 1,376 raw responses.",
+      "scope": "Global",
+      "finding": "76% of AI-using respondents are classified as novices, typically using ready-made tools for isolated tasks. The taxonomy informs the deployment mix without yielding an exact share of firms that integrate AI."
+    },
+    {
+      "id": "Eurostat",
+      "title": "EU enterprise ICT survey. The use of AI technologies in the European Union",
+      "url": "https://ec.europa.eu/eurostat/documents/7870049/23260410/KS-01-26-009-EN-N.pdf/37d063cb-28cf-3b4e-91f3-c3784c970842?t=",
+      "methods": "",
+      "fieldwork": "Acquisition indicators for 2024. National surveys usually fielded in Q1.",
+      "population": "EU firms with 10+ workers in covered sectors. About 150,000 enterprises surveyed annually. The relevant 2024 AI-user sample size is not shown in Figure 10.",
+      "scope": "Global",
+      "finding": "Among small EU AI users, 56.3% obtained a ready-to-use commercial system and 19.1% developed AI internally. Some also modified software or hired external providers. Responses overlap. Sole traders and micro firms are omitted."
+    },
+    {
+      "id": "Cetic.br",
+      "title": "Brazilian Internet Steering Committee / NIC.br. TIC Empresas 2025",
+      "url": "https://www.cgi.br/noticia/releases/uso-de-inteligencia-artificial-por-empresas-brasileiras-avanca-e-atinge-17-aponta-pesquisa-do-cetic-br/",
+      "methods": "https://cetic.br/media/docs/publicacoes/2/pt-br/20260831091252/TIC_EMPRESAS_2025_PT_RE.pdf",
+      "fieldwork": "Feb 2025 – Jan 2026",
+      "population": "4,174 Brazilian firms with 10+ employees. Acquisition percentages refer to AI-using firms. The AI-user subgroup size was not identified in the cited summary.",
+      "scope": "Global",
+      "finding": "80% acquired ready-made systems, and 60% contracted providers to develop or adapt solutions. The same firm could do both. This is an external check on the range for builders/integrators."
+    },
+    {
+      "id": "SA Index",
+      "title": "South African AI Index (South Africa)",
+      "url": "https://www.altron.com/hubfs/ADB%20SA%20AI%20Index%20Report/6796_SA_AI_Index_Report.pdf",
+      "methods": "",
+      "fieldwork": "6–28 Oct 2026",
+      "population": "100 South African decision-makers at organizations with over 200 employees.",
+      "scope": "Global",
+      "finding": "Among the 21 using only unofficial GenAI, none had an acceptable-use policy or approved-tool list. A list of sanctioned tools can omit real employee use."
+    },
+    {
+      "id": "Darktrace",
+      "title": "Darktrace / AimPoint. State of AI Cybersecurity 2026",
+      "url": "https://www.darktrace.com/resource/the-state-of-ai-cybersecurity-2026-attack-surface",
+      "methods": "https://www.darktrace.com/resource/the-state-of-ai-cybersecurity-2026-methodology",
+      "fieldwork": "Oct–Nov 2025",
+      "population": "1,540 security leaders and practitioners in 14 countries. Professional security sample, including much larger firms than the target median company.",
+      "scope": "Global",
+      "finding": "37% reported a formal policy for safe and secure use, 52% were discussing one. AI role/identity controls 60%, model monitoring or drift detection 42%, combined prompt or input/output controls 34%."
+    },
+    {
+      "id": "JumpCloud",
+      "title": "JumpCloud / Redpoint. Q1 2026 IT Trends",
+      "url": "https://jumpcloud.com/wp-content/uploads/2026/01/202602-EB-ITTrendsQ12026.pdf",
+      "methods": "",
+      "fieldwork": "2–24 Sep 2025",
+      "population": "825 IT leaders across the US and UK, half in each country. Employers had 200–2,500 employees.",
+      "scope": "Global",
+      "finding": "AI RBAC 45%, provider risk review 31%, regular output/decision audits 30%, AI incident playbooks 28%, restrictions on sensitive uploads 25%, usage logging 54%."
+    },
+    {
+      "id": "CSI",
+      "title": "Cybersecurity Insiders / Check Point. Securing the AI Transformation",
+      "url": "https://www.cybersecurity-insiders.com/wp-content/uploads/2026-CheckPoint-Securing-the-AI-Transformation-Report-by-CSI.pdf",
+      "methods": "",
+      "fieldwork": "Early 2026. Exact dates were not specified.",
+      "population": "1,042 IT/security professionals from an international practitioner community, covering multiple company sizes and some public organizations. Participating countries were not itemized in the methodology.",
+      "scope": "Global",
+      "finding": "17% broadly deployed LLM runtime controls or made them an enterprise standard. 22% reported partial deployment. The question bundles categories such as input validation, output filtering and action authorization, so individual controls require inference."
+    },
+    {
+      "id": "A&M India",
+      "title": "Alvarez & Marsal. Beyond the Algorithm",
+      "url": "https://www.alvarezandmarsal.com/sites/default/files/2025-12/AI_Survey_Report_8thDec%20%282%29.pdf",
+      "methods": "https://www.alvarezandmarsal.com/press-release/a-m-report-highlights-need-for-stronger-governance-and-security-as-ai-adoption-grows-across-india-inc",
+      "fieldwork": "2025 edition. Month-long fieldwork. Exact dates and achieved sample size unreported.",
+      "population": "Indian senior technology, security and risk executives. 74% were at firms with 1,000+ staff. 66.6% represented finance and technology.",
+      "scope": "Global",
+      "finding": "19% reported data-poisoning procedures. 26% integrated data masking and PII scanning. 52% reported secured development environments with access controls. 60% lacked formal model-integrity assurance. The sample describes enterprise practices in India."
+    },
+    {
+      "id": "Wavestone",
+      "title": "Wavestone AI Cyber Benchmark 2026",
+      "url": "https://www.wavestone.com/en/insight/ai-cyberbenchmark-2026/",
+      "methods": "https://www.wavestone.com/wp-content/uploads/2026/09/wavestone-ai-cyber-benchmark-2026.pdf",
+      "fieldwork": "2026 edition. Assessment interview dates not reported.",
+      "population": "30 large public and private clients, no published country or ownership breakdown. 90% design or build AI. Different assessment framework from SACAF.",
+      "scope": "Global",
+      "finding": "Two-thirds perform dedicated AI penetration testing. 88% collect application logs, 8% feed them into security operations monitoring, and 13% document AI-specific incident plans. Used as a cross-check for enterprise implementation."
+    },
+    {
+      "id": "Gravitee-Dec",
+      "title": "Gravitee. State of AI Agent Security, first wave",
+      "url": "https://www.gravitee.io/hubfs/Downloadable%20Resource/state_of_ai_agent_security_report_pdf_2026.pdf",
+      "methods": "https://www.gravitee.io/blog/ai-agents-are-in-production-agent-accountability-is-not",
+      "fieldwork": "Dec 2025",
+      "population": "919 executives and technical practitioners at firms with 250+ staff across high-stakes industries. The upstream authentication item concerns technical teams. A country breakdown was not identified for this wave.",
+      "scope": "Global",
+      "finding": "7.1% reported no upstream tool authentication. The result refers to agent integrations and does not quantify coverage of every company API."
+    },
+    {
+      "id": "Gravitee-Oct",
+      "title": "Gravitee. State of AI Agent Security, October update",
+      "url": "https://a.storyblok.com/f/291065726298681/x/0c9e5fc96a/the-state-of-ai-agent-security-2026_-october-update.pdf",
+      "methods": "https://www.gravitee.io/blog/ai-agents-are-in-production-agent-accountability-is-not",
+      "fieldwork": "8–19 Oct 2026",
+      "population": "900 senior technology leaders, US and UK, organizations with 250+ employees. Six industries including government. Private-sector cuts are used where available.",
+      "scope": "Global",
+      "finding": "29.5% define agent scope before release in the mixed sample. Within private sectors, policies on agent actions cover 45% of the average manufacturing fleet and 64% in financial services. Fleet coverage is distinct from the proportion of companies."
+    },
+    {
+      "id": "Cisco KSA 2025",
+      "title": "Cisco Cybersecurity Readiness Index, Saudi Arabia",
+      "url": "https://newsroom.cisco.com/c/dam/r/newsroom/en/us/interactive/cybersecurity-readiness-index/2025/documents/2025_Cisco_Cybersecurity_Readiness_Index_SA.pdf",
+      "methods": "https://www.zawya.com/en/press-release/research-studies/cisco-unveils-ksa-findings-from-its-cybersecurity-readiness-index-for-2025-515206",
+      "fieldwork": "Jan–Feb 2025",
+      "population": "200 Saudi private-sector leaders with cybersecurity responsibilities, within 8,000 in 30 markets.",
+      "scope": "Saudi Arabia",
+      "finding": "Saudi release reports 28% have unrestricted access to public GenAI and 39% lack confidence detecting shadow AI. Country report p.10 reports 21% fully automate AI-model/application red teaming. These measures do not verify confidential-data enforcement, the required register fields or specialist workflow coverage."
+    },
+    {
+      "id": "Proofpoint",
+      "title": "Proofpoint / Censuswide, 2026 Voice of the CISO",
+      "url": "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-2026-voice-ciso-report-finds-cyber-resilience-improving-while-ai",
+      "methods": "https://alsyahaalarabia.com/posts/tie-tech/110322",
+      "fieldwork": "May 2026",
+      "population": "1,600 CISOs in 16 countries, 100 per market including Saudi Arabia. All employers had at least 1,000 staff.",
+      "scope": "Both cohorts",
+      "finding": "The Saudi release reports 55% block or restrict staff use of public GenAI, compared with 78% reporting restrictions in the global release. Neither item isolates confidential data or proves enterprise-wide enforcement."
+    },
+    {
+      "id": "Netskope",
+      "title": "Netskope Threat Labs, Cloud and Threat Report: Generative AI 2025",
+      "url": "https://threatlabs.netskope.com/reports/2025/cloud-and-threat-report-generative-ai-2025/",
+      "methods": "",
+      "fieldwork": "1 Feb 2024–28 Feb 2025",
+      "population": "Opt-in global subset of a 3,500+ customer platform. The report does not publish the analytical organization count.",
+      "scope": "Both cohorts",
+      "finding": "47% used data-loss prevention on GenAI app access. This is observed activity on covered channels at security-platform customers. Unmanaged channels and independent verification remain unknown."
+    },
+    {
+      "id": "WEF",
+      "title": "World Economic Forum, Global Cybersecurity Outlook 2026, figures 10–11",
+      "url": "https://www.weforum.org/publications/global-cybersecurity-outlook-2026/3-the-trends-reshaping-cybersecurity/",
+      "methods": "https://www.weforum.org/publications/global-cybersecurity-outlook-2026/appendix-methodology-7cc9376bbc/",
+      "fieldwork": "25 Aug–1 Oct 2025",
+      "population": "804 qualified respondents in 92 countries, including 316 CISOs, plus public-sector, academic and civil-society leaders. AI-user item base not separately reported.",
+      "scope": "Both cohorts",
+      "finding": "64% report a predeployment AI security process: 40% periodic review and 24% a one-time review. Security-focused leadership and larger employers are overrepresented. Changes and organization-wide operation were not separately verified."
+    },
+    {
+      "id": "WEF MENA",
+      "title": "World Economic Forum, Global Cybersecurity Outlook 2026, MENA analysis",
+      "url": "https://reports.weforum.org/docs/WEF_Global_Cybersecurity_Outlook_2026_Regional_Analysis_Middle_East_and_North_Africa.pdf",
+      "methods": "https://www.weforum.org/publications/global-cybersecurity-outlook-2026/appendix-methodology-7cc9376bbc/",
+      "fieldwork": "25 Aug–1 Oct 2025",
+      "population": "Regional subset of the WEF survey of 804. MENA and Saudi sample sizes not disclosed. Includes public and private organizations.",
+      "scope": "Saudi Arabia",
+      "finding": "69% in MENA report a predeployment AI security review at least once. The Saudi rate and repeat checks after material changes were not measured separately."
+    },
+    {
+      "id": "Informa",
+      "title": "InformationWeek / JFrog, AI Adoption and DevSecOps",
+      "url": "https://media.jfrog.com/wp-content/uploads/2024/09/03212419/Final_IW_JFrog_State-of-AI-Development-Security-Report_July2024_r8.pdf",
+      "methods": "",
+      "fieldwork": "May 2024",
+      "population": "210 cybersecurity and IT-management professionals, online opt-in database, predominantly North American technology and development respondents.",
+      "scope": "Both cohorts",
+      "finding": "22% could not identify their training-data sources and 23% reported dataset signing. The report does not measure both checks on the same training job or estimate the share of all firms that train."
+    },
+    {
+      "id": "JumpCloud Q4",
+      "title": "JumpCloud, Enterprise AI Access Is Outpacing Control",
+      "url": "https://jumpcloud.com/resources/56614-q4-2026-pulse-report",
+      "methods": "",
+      "fieldwork": "8–20 Jul 2026",
+      "population": "250 US and UK IT decision-makers at firms with 200–2,500 employees using/testing AI assistants or agents. Agent-question base not published.",
+      "scope": "Both cohorts",
+      "finding": "For high-risk agent actions, 18% required prior human approval and 46% logged the action afterward. 36% said they could fully demonstrate least privilege. The intersection is unreported."
+    },
+    {
+      "id": "Sumsub",
+      "title": "Sumsub / Blackbox Research, APAC AI Governance Benchmark",
+      "url": "https://sumsub.com/blog/ai-governance-guide/",
+      "methods": "",
+      "fieldwork": "Apr–Jun 2026",
+      "population": "720 decision-makers across nine Asia-Pacific markets and four sectors, concentrated in finance, technology, gaming and e-commerce. No Saudi respondents.",
+      "scope": "Both cohorts",
+      "finding": "50% said their organization could reconstruct a decision pathway, compared with 38% reporting a tamper-proof trail. No case sample verified by the survey. Country and sector mix limit transfer."
+    },
+    {
+      "id": "OECD HAIP",
+      "title": "OECD, Hiroshima AI Process reporting framework 2.0",
+      "url": "https://oecd.ai/en/wonk/inside-ai-risk-management-early-insights-from-the-haip-2-0-reporting-framework",
+      "methods": "",
+      "fieldwork": "Jun–Sep 2026 submissions",
+      "population": "31 voluntary reporters developing or deploying advanced AI. 21 large enterprises and 10 SMEs. Participants are unusually engaged in risk governance.",
+      "scope": "Both cohorts",
+      "finding": "17 report internal red teaming and nine report independent third-party red teaming. The groups can overlap. Scope and testing of a particular adopter's highest-risk workflow are unknown."
+    },
+    {
+      "id": "WB Saudi",
+      "title": "World Bank, Digital and AI Skills for Jobs in MENAAP, Saudi Table 11",
+      "url": "https://documents.worldbank.org/en/publication/documents-reports/documentdetail/099111626093556403",
+      "methods": "https://documents1.worldbank.org/curated/en/099111626093556403/txt/P507880-84da3eb9-a352-4250-88d9-5778ffa100d5.txt",
+      "fieldwork": "2026 report, exact Saudi respondent dates unavailable",
+      "population": "62 Saudi industry respondents achieved, per annex A4.4. The item denominator is not stated. Employer sample focused on skills.",
+      "scope": "Saudi Arabia",
+      "finding": "23.3% reported developing models or AI-based products/services in-house. API-based development can qualify and external commissioned training can be missed. Used only as deployment-mix context."
+    },
+    {
+      "id": "Economist Impact",
+      "title": "Economist Impact / Databricks, enterprise AI survey",
+      "url": "https://www.databricks.com/sites/default/files/2024-11/economist-global-ai-survey-summary.pdf",
+      "methods": "",
+      "fieldwork": "2024 study",
+      "population": "715 technical executives and 385 practitioners. Executive production-use charts cover enterprises with revenues of at least US$500m.",
+      "scope": "Global",
+      "finding": "Across increasing revenue bands, 21%, 29% and 40% report production fine-tuning of open-source models. Overlap with custom training is unknown. Used only to inform the uncertain deployment mix."
+    }
+  ]
+}

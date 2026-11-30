@@ -1,6 +1,6 @@
 export type NumericScore = 0 | 1 | 2 | 3;
 
-/** Explicit not-applicable answer (Beta 0.7 Q10 only). */
+/** Explicit not-applicable answer (Q10 only). */
 export type Score = NumericScore | "na";
 
 export type Tier = "Foundational" | "Operational" | "Advanced";

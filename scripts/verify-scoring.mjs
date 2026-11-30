@@ -38,18 +38,19 @@ function allAnswers(questions, fill) {
   return answers;
 }
 
-const data07 = loadJson("src/data/sacaf-0.7.json");
-const data06 = loadJson("src/data/sacaf-0.6.json");
+const data = loadJson("src/data/sacaf.json");
+
+assert.equal(data.version, "0.7");
 
 // Case 1: all 3, Q10 = N/A
 {
-  const answers = allAnswers(data07.questions, (q) => (q.id === 10 ? "na" : 3));
-  const foundational = tierAverage("Foundational", data07.questions, answers);
-  const overall = overallAverage(data07.questions, answers);
+  const answers = allAnswers(data.questions, (q) => (q.id === 10 ? "na" : 3));
+  const foundational = tierAverage("Foundational", data.questions, answers);
+  const overall = overallAverage(data.questions, answers);
   assert.equal(foundational?.toFixed(2), "3.00");
   assert.equal(overall?.toFixed(2), "3.00");
   const scoredFoundational = scoredValues(
-    data07.questions.filter((q) => q.tier === "Foundational"),
+    data.questions.filter((q) => q.tier === "Foundational"),
     answers,
   );
   assert.equal(scoredFoundational.length, 10);
@@ -57,23 +58,21 @@ const data06 = loadJson("src/data/sacaf-0.6.json");
 
 // Case 2: all 3, Q10 = 0
 {
-  const answers = allAnswers(data07.questions, (q) => (q.id === 10 ? 0 : 3));
-  const foundational = tierAverage("Foundational", data07.questions, answers);
-  const overall = overallAverage(data07.questions, answers);
+  const answers = allAnswers(data.questions, (q) => (q.id === 10 ? 0 : 3));
+  const foundational = tierAverage("Foundational", data.questions, answers);
+  const overall = overallAverage(data.questions, answers);
   assert.equal(foundational?.toFixed(2), "2.73");
   assert.equal(overall?.toFixed(2), "2.91");
 }
 
-// Case 3: 0.6 draft still averages with all 2s
+// Case 3: uniform scores average correctly
 {
-  const answers = allAnswers(data06.questions, () => 2);
-  const overall = overallAverage(data06.questions, answers);
+  const answers = allAnswers(data.questions, () => 2);
+  const overall = overallAverage(data.questions, answers);
   assert.equal(overall?.toFixed(2), "2.00");
-  assert.equal(data06.questions.find((q) => q.id === 5).question.includes("origin"), true);
-  assert.equal(data07.questions.find((q) => q.id === 5).question.includes("confidential"), true);
 }
 
-// Revised prompts present
+// Current prompts present
 for (const [id, needle] of [
   [2, "responsible team, and source"],
   [5, "confidential information"],
@@ -83,7 +82,7 @@ for (const [id, needle] of [
   [23, "challenges an AI-assisted decision"],
   [26, "highest-risk AI workflows"],
 ]) {
-  const q = data07.questions.find((item) => item.id === id).question;
+  const q = data.questions.find((item) => item.id === id).question;
   assert.ok(q.includes(needle), `Q${id} missing ${needle}`);
 }
 
@@ -118,14 +117,7 @@ function selectPrioritiesLite(questions, answers, catalog) {
   return candidates.slice(0, 3);
 }
 
-const catalog06 = [
-  { rank: 1, questionId: 1, title: "Adopt a written AI acceptable-use policy" },
-  { rank: 2, questionId: 2, title: "Complete the organization-wide AI tool inventory" },
-  { rank: 3, questionId: 5, title: "Record each AI system’s origin" },
-  { rank: 9, questionId: 12, title: "Test models for adversarial abuse" },
-  { rank: 10, questionId: 25, title: "Stand up an AI incident response plan" },
-];
-const catalog07 = [
+const catalog = [
   { rank: 1, questionId: 1, title: "Adopt a written AI acceptable-use policy" },
   { rank: 2, questionId: 2, title: "Complete the AI inventory with owners and sources" },
   { rank: 3, questionId: 5, title: "Enforce confidential-data rules for AI tools" },
@@ -134,10 +126,10 @@ const catalog07 = [
 ];
 
 {
-  const answers = allAnswers(data07.questions, (q) =>
+  const answers = allAnswers(data.questions, (q) =>
     q.id === 5 || q.id === 12 || q.id === 26 ? 0 : 3,
   );
-  const picks = selectPrioritiesLite(data07.questions, answers, catalog07);
+  const picks = selectPrioritiesLite(data.questions, answers, catalog);
   assert.deepEqual(
     picks.map((p) => p.id),
     [5, 12, 26],
@@ -146,22 +138,10 @@ const catalog07 = [
 }
 
 {
-  const answers = allAnswers(data06.questions, (q) =>
-    q.id === 5 || q.id === 12 || q.id === 25 ? 0 : 3,
-  );
-  const picks = selectPrioritiesLite(data06.questions, answers, catalog06);
-  assert.deepEqual(
-    picks.map((p) => p.id),
-    [5, 12, 25],
-  );
-  assert.match(picks[0].title, /origin/i);
-}
-
-{
-  const answers = allAnswers(data07.questions, (q) =>
+  const answers = allAnswers(data.questions, (q) =>
     q.id === 1 || q.id === 2 || q.id === 14 ? 1 : 3,
   );
-  const picks = selectPrioritiesLite(data07.questions, answers, catalog07);
+  const picks = selectPrioritiesLite(data.questions, answers, catalog);
   assert.deepEqual(
     picks.map((p) => p.id),
     [1, 2, 14],

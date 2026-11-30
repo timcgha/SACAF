@@ -49,7 +49,7 @@ Overall score is the average of the three tier averages (Foundational Q1–11, O
 
 `SACAF_Assessment_Beta_0.7.xlsx` matches the app questions and guidance.
 
-Peer benchmarks are withheld until modeled Saudi/global peer means are re-estimated for the current question set.
+The web report and PDF compare a company's scores with modeled Saudi and global private-sector peers using AI. Both use the Beta 0.7 estimates dated 30 November 2026. The question-level assumptions, evidence and plausible ranges are available in the [benchmark model](research/peer-benchmarks/).
 
 ## Disclaimers
 

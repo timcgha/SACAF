@@ -1,6 +1,6 @@
 # SACAF
 
-**Simple AI Cybersecurity Assessment Framework** — a free checklist to gauge AI security maturity in about 20–30 minutes.
+**Simple AI Cybersecurity Assessment Framework** — a free checklist to gauge AI security maturity in about 3 minutes.
 
 ## Web app
 
